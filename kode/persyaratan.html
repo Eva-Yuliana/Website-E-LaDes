@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Komponen Persyaratan Surat</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+    <style>
+      /* CSS Khusus untuk Informasi Persyaratan */
+      .text-government-primary {
+        color: #1a5f7a;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .form-section {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      .card {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        transition: transform 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+      }
+
+      .card-title {
+        color: #082032;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .card-title i {
+        color: #3498db;
+        font-size: 1.3rem;
+      }
+
+      .card-text {
+        color: #5a6268;
+        line-height: 1.6;
+      }
+
+      .list-group-item {
+        border: none;
+        padding: 12px 15px;
+        background: transparent;
+        transition: background 0.2s;
+      }
+
+      .list-group-item:hover {
+        background-color: #f8f9fa;
+      }
+
+      .list-group-item i {
+        font-size: 1.1rem;
+      }
+
+      .list-group-item span {
+        color: #495057;
+        font-size: 0.95rem;
+      }
+
+      /* Utility untuk pemisah */
+      .mb-4 {
+        margin-bottom: 1.5rem !important;
+      }
+    </style>
+  </head>
+  <body class="bg-light p-4">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div id="persyaratan-container" class="form-section animate__animated animate__fadeIn">
+            <h5 class="text-government-primary mb-3 text-center">Informasi Surat</h5>
+
+            <div id="deskripsi-section" class="card mb-4">
+              <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-info-circle me-2"></i>Deskripsi</h6>
+                <p class="card-text" id="surat-deskripsi">
+                  Surat ini digunakan untuk memberikan keterangan domisili bagi penduduk yang bertempat tinggal di wilayah desa kami untuk keperluan administratif seperti pembukaan rekening bank atau melamar pekerjaan.
+                </p>
+              </div>
+            </div>
+
+            <div id="persyaratan-section" class="card">
+              <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-file-earmark-check me-2"></i>Persyaratan Dokumen</h6>
+                <p class="mb-3">Berikut adalah persyaratan dokumen yang harus Anda siapkan untuk pengajuan <strong id="surat-nama">Surat Keterangan Domisili</strong>:</p>
+
+                <ul class="list-group list-group-flush" id="persyaratan-list">
+                  <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill text-success me-3"></i>
+                    <span>Fotokopi Kartu Tanda Penduduk (KTP)</span>
+                  </li>
+                  <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill text-success me-3"></i>
+                    <span>Fotokopi Kartu Keluarga (KK) terbaru</span>
+                  </li>
+                  <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill text-success me-3"></i>
+                    <span>Surat Pengantar dari RT/RW setempat</span>
+                  </li>
+                  <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill text-success me-3"></i>
+                    <span>Pas foto ukuran 3x4 (2 lembar)</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Contoh cara JavaScript menangani JSON persis seperti json_decode di Laravel
+        const rawPersyaratan = '["Fotokopi KTP", "Fotokopi KK", "Surat Pengantar RT/RW"]';
+        const persyaratanParsed = JSON.parse(rawPersyaratan);
+
+        console.log("Daftar persyaratan yang dimuat:", persyaratanParsed);
+
+        // Logika sederhana: jika container kosong, sembunyikan section (simulasi @if di Blade)
+        const listElement = document.getElementById("persyaratan-list");
+        if (listElement.children.length === 0) {
+          document.getElementById("persyaratan-section").style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

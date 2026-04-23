@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Pengajuan Surat</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" />
+
+    <style>
+      /* CSS INTERNAL DARI KODE SUMBER */
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        box-shadow: 0 8px 25px rgba(30, 60, 114, 0.3);
+        backdrop-filter: blur(10px);
+      }
+
+      .text-government-primary {
+        color: #1e3c72 !important;
+      }
+
+      .bg-government-light {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+        border-radius: 12px;
+      }
+
+      .btn-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .btn-government:hover {
+        background: linear-gradient(135deg, #163056 0%, #1e4176 100%);
+        color: white;
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 5px 15px rgba(30, 60, 114, 0.4);
+      }
+
+      .table-modern {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        background: white;
+      }
+
+      .table-modern thead th {
+        background: linear-gradient(135deg, #f8faff 0%, #e8f2ff 100%);
+        color: #4a5568;
+        border: none;
+        font-weight: 600;
+        padding: 18px 15px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .table-modern tbody td {
+        padding: 18px 15px;
+        border: none;
+        border-bottom: 1px solid #f7fafc;
+        vertical-align: middle;
+      }
+
+      .table-modern tbody tr {
+        transition: all 0.2s ease;
+      }
+
+      .table-modern tbody tr:hover {
+        background: linear-gradient(135deg, #f8faff 0%, #e8f2ff 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .stats-card {
+        border-radius: 15px;
+        border: none;
+        padding: 25px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+      }
+
+      .stats-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        pointer-events: none;
+      }
+
+      .stats-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .stats-card h5 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .stats-card p {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .filter-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+        border-radius: 15px;
+        border: 1px solid rgba(30, 60, 114, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .badge {
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.8rem;
+        text-transform: capitalize;
+      }
+
+      .btn-action {
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin: 0 2px;
+        transition: all 0.2s ease;
+        border: none;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      /* DataTables Custom Styling */
+      .dataTables_filter input {
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        padding: 8px 12px;
+        width: 300px;
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+    <div class="container-fluid py-4">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card-government fade-in-up mb-4 p-4">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <h2 class="mb-2" style="font-weight: 700"><i class="bi bi-file-earmark-text me-3"></i>Kelola Pengajuan Surat</h2>
+                <p class="mb-0 opacity-75">Kelola dan pantau semua pengajuan surat dari warga</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filter-card fade-in-up mb-4">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-table text-primary me-2"></i>
+                <h6 class="text-muted mb-0">Data Pengajuan Surat</h6>
+              </div>
+
+              <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                  <div class="card stats-card text-white" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%)">
+                    <div class="card-body text-center">
+                      <i class="bi bi-clock mb-3 d-block" style="font-size: 2rem"></i>
+                      <h5 id="stat-tertunda">0</h5>
+                      <p>Tertunda</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <div class="card stats-card text-white" style="background: linear-gradient(135deg, #0dcaf0 0%, #0d6efd 100%); transition-delay: 0.1s">
+                    <div class="card-body text-center">
+                      <i class="bi bi-gear-fill mb-3 d-block" style="font-size: 2rem"></i>
+                      <h5 id="stat-diproses">0</h5>
+                      <p>Diproses</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <div class="card stats-card text-white" style="background: linear-gradient(135deg, #198754 0%, #20c997 100%); transition-delay: 0.2s">
+                    <div class="card-body text-center">
+                      <i class="bi bi-check-circle-fill mb-3 d-block" style="font-size: 2rem"></i>
+                      <h5 id="stat-selesai">0</h5>
+                      <p>Selesai</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <div class="card stats-card text-white" style="background: linear-gradient(135deg, #dc3545 0%, #e91e63 100%); transition-delay: 0.3s">
+                    <div class="card-body text-center">
+                      <i class="bi bi-x-circle-fill mb-3 d-block" style="font-size: 2rem"></i>
+                      <h5 id="stat-ditolak">0</h5>
+                      <p>Ditolak</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-responsive px-2">
+                <table id="pengajuanTable" class="table-modern table w-100">
+                  <thead>
+                    <tr>
+                      <th><i class="bi bi-calendar3 me-2"></i>Tanggal</th>
+                      <th><i class="bi bi-file-earmark-text me-2"></i>Jenis Surat</th>
+                      <th><i class="bi bi-person me-2"></i>Nama Pemohon</th>
+                      <th><i class="bi bi-credit-card me-2"></i>NIK</th>
+                      <th><i class="bi bi-flag me-2"></i>Status</th>
+                      <th class="no-sort"><i class="bi bi-gear me-2"></i>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Mock Data untuk menggantikan API Laravel
+        const mockData = [
+          { id: 1, created_at: "2024-03-20T10:00:00", jenis_surat_nama: "Surat Keterangan Domisili", nama_pemohon: "Budi Santoso", nik: "3201020304050001", status: "tertunda" },
+          { id: 2, created_at: "2024-03-19T14:30:00", jenis_surat_nama: "Surat Pengantar Nikah", nama_pemohon: "Siti Aminah", nik: "3201020304050002", status: "diproses" },
+          { id: 3, created_at: "2024-03-18T09:15:00", jenis_surat_nama: "Surat Keterangan Usaha", nama_pemohon: "Andi Wijaya", nik: "3201020304050003", status: "selesai" },
+        ];
+
+        // Update Stats Mock
+        document.getElementById("stat-tertunda").innerText = "12";
+        document.getElementById("stat-diproses").innerText = "5";
+        document.getElementById("stat-selesai").innerText = "45";
+        document.getElementById("stat-ditolak").innerText = "2";
+
+        // Initialize DataTable
+        $("#pengajuanTable").DataTable({
+          data: mockData,
+          columns: [
+            {
+              data: "created_at",
+              render: function (data) {
+                const date = new Date(data);
+                return `<div class="d-flex flex-column">
+                                    <span class="fw-semibold">${date.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })}</span>
+                                    <small class="text-muted">${date.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}</small>
+                                </div>`;
+              },
+            },
+            {
+              data: "jenis_surat_nama",
+              render: (data) => `<span class="fw-semibold text-primary">${data}</span>`,
+            },
+            {
+              data: "nama_pemohon",
+              render: (data) => `<span class="fw-semibold">${data}</span>`,
+            },
+            {
+              data: "nik",
+              render: (data) => `<code class="bg-light rounded px-2 py-1">${data}</code>`,
+            },
+            {
+              data: "status",
+              render: function (data) {
+                let config = {
+                  tertunda: { icon: "bi-clock", color: "warning" },
+                  diproses: { icon: "bi-gear", color: "info" },
+                  selesai: { icon: "bi-check-circle", color: "success" },
+                  ditolak: { icon: "bi-x-circle", color: "danger" },
+                };
+                let res = config[data] || { icon: "bi-question", color: "secondary" };
+                return `<span class="badge bg-${res.color} px-3 py-2">
+                                    <i class="bi ${res.icon} me-1"></i>${data.toUpperCase()}
+                                </span>`;
+              },
+            },
+            {
+              data: null,
+              render: function (data, type, row) {
+                let actions = `<div class="d-flex gap-1">
+                            <button class="btn btn-sm btn-outline-info btn-action" title="Lihat Detail"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-warning btn-action" title="Edit Status"><i class="bi bi-pencil"></i></button>`;
+
+                if (row.status === "tertunda") {
+                  actions += `<button class="btn btn-sm btn-outline-danger btn-action delete-btn" data-id="${row.id}"><i class="bi bi-trash"></i></button>`;
+                }
+                actions += "</div>";
+                return actions;
+              },
+            },
+          ],
+          language: {
+            search: "Cari:",
+            lengthMenu: "Tampilkan _MENU_ data",
+            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            paginate: { next: "Next", previous: "Prev" },
+          },
+          dom: '<"row"<"col-md-6"l><"col-md-6"f>>rt<"row"<"col-md-5"i><"col-md-7"p>>',
+          drawCallback: function () {
+            // Tooltip Init
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+              return new bootstrap.Tooltip(el);
+            });
+          },
+        });
+
+        // Delete Handle
+        $(document).on("click", ".delete-btn", function () {
+          Swal.fire({
+            title: "Apakah Anda yakin?",
+            text: "Data akan dihapus permanen!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            confirmButtonText: "Ya, Hapus!",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Swal.fire("Terhapus!", "Data berhasil dihapus.", "success");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

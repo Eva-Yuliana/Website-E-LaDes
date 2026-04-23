@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Pemerintahan Desa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+      /* CSS DARI PUSH STYLES */
+      body {
+        background-color: #f8f9fa;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        box-shadow: 0 8px 25px rgba(30, 60, 114, 0.3);
+      }
+
+      .card-stats {
+        background: white;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .card-stats:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .text-government-primary {
+        color: #1e3c72 !important;
+      }
+
+      .text-government-secondary {
+        color: #2a5298 !important;
+      }
+
+      .bg-government-light {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+      }
+
+      .icon-box {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        margin-bottom: 1rem;
+      }
+
+      /* Penyesuaian list item agar lebih rapi */
+      .list-group-item {
+        transition: background-color 0.2s;
+      }
+      .list-group-item:hover {
+        background-color: #f8f9ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="px-4 py-3">
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card card-government">
+            <div class="card-body py-4">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <h2 class="fw-bold mb-2">Dashboard Pemerintahan Desa</h2>
+                  <p class="mb-0 opacity-75">Sistem Informasi Pelayanan Administratif Desa</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                  <div class="d-flex align-items-center justify-content-md-end">
+                    <i class="bi bi-bank fs-1 opacity-50"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg">
+          <div class="row g-4 mb-4">
+            <div class="col-md-3">
+              <div class="card card-stats h-100">
+                <div class="card-body p-4">
+                  <div class="icon-box">
+                    <i class="bi bi-file-earmark-text"></i>
+                  </div>
+                  <h3 class="text-government-primary fw-bold mb-1">150</h3>
+                  <p class="text-muted mb-0">Total Pengajuan</p>
+                  <small class="text-muted">Keseluruhan pengajuan surat</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card card-stats h-100">
+                <div class="card-body p-4">
+                  <div class="icon-box" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%)">
+                    <i class="bi bi-clock"></i>
+                  </div>
+                  <h3 class="text-warning fw-bold mb-1">12</h3>
+                  <p class="text-muted mb-0">Tertunda</p>
+                  <small class="text-muted">Menunggu verifikasi</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card card-stats h-100">
+                <div class="card-body p-4">
+                  <div class="icon-box" style="background: linear-gradient(135deg, #0dcaf0 0%, #0d6efd 100%)">
+                    <i class="bi bi-gear-fill"></i>
+                  </div>
+                  <h3 class="text-info fw-bold mb-1">5</h3>
+                  <p class="text-muted mb-0">Diproses</p>
+                  <small class="text-muted">Sedang dalam proses</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card card-stats h-100">
+                <div class="card-body p-4">
+                  <div class="icon-box" style="background: linear-gradient(135deg, #198754 0%, #20c997 100%)">
+                    <i class="bi bi-check-circle-fill"></i>
+                  </div>
+                  <h3 class="text-success fw-bold mb-1">133</h3>
+                  <p class="text-muted mb-0">Selesai</p>
+                  <small class="text-muted">Berhasil diselesaikan</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-government-light border-0 py-3">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-megaphone text-government-primary me-2"></i>
+                    <h5 class="fw-bold mb-0 text-government-primary">Pengumuman Terbaru</h5>
+                  </div>
+                </div>
+                <div class="card-body p-0">
+                  <div class="list-group list-group-flush">
+                    <div class="list-group-item border-0 py-3">
+                      <div class="d-flex align-items-start">
+                        <div class="bg-primary bg-opacity-10 rounded p-2 me-3">
+                          <i class="bi bi-bell text-government-primary"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="fw-bold mb-1 text-government-primary">Penerimaan Bantuan Langsung Tunai (BLT)</h6>
+                          <p class="text-muted small mb-1"><i class="fas fa-calendar-alt me-1"></i> 20 Oktober 2023</p>
+                          <p class="mb-0 text-dark">Diberitahukan kepada seluruh warga terkait jadwal pengambilan dana bantuan...</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list-group-item border-0 py-3">
+                      <div class="d-flex align-items-start">
+                        <div class="bg-primary bg-opacity-10 rounded p-2 me-3">
+                          <i class="bi bi-bell text-government-primary"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="fw-bold mb-1 text-government-primary">Kerja Bakti Massal Desa</h6>
+                          <p class="text-muted small mb-1"><i class="fas fa-calendar-alt me-1"></i> 18 Oktober 2023</p>
+                          <p class="mb-0 text-dark">Diharapkan kehadirannya dalam acara kebersihan lingkungan desa di hari Minggu...</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-government-light border-0 py-3">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-newspaper text-government-primary me-2"></i>
+                    <h5 class="fw-bold mb-0 text-government-primary">Kabar Desa Terbaru</h5>
+                  </div>
+                </div>
+                <div class="card-body p-0">
+                  <div class="list-group list-group-flush">
+                    <div class="list-group-item border-0 py-3">
+                      <div class="d-flex align-items-start">
+                        <div class="bg-success bg-opacity-10 rounded p-2 me-3">
+                          <i class="bi bi-house text-success"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="fw-bold mb-1 text-government-primary">Desa Menang Lomba Inovasi Digital</h6>
+                          <p class="text-muted small mb-1"><i class="fas fa-calendar-alt me-1"></i> 15 Oktober 2023</p>
+                          <p class="mb-0 text-dark">Kabar gembira bagi warga desa, kita berhasil meraih juara tingkat kabupaten...</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-government-light border-0 py-3">
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-chart-pie text-government-primary me-2"></i>
+                    <h5 class="fw-bold mb-0 text-government-primary">Grafik Status Pengajuan</h5>
+                  </div>
+                </div>
+                <div class="card-body p-4">
+                  <canvas id="statusChart" style="max-height: 300px"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-government-light border-0 py-3">
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-history text-government-primary me-2"></i>
+                    <h5 class="fw-bold mb-0 text-government-primary">Aktivitas Terbaru</h5>
+                  </div>
+                </div>
+                <div class="card-body p-0">
+                  <div class="list-group list-group-flush">
+                    <div class="list-group-item border-0 py-3">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                          <div class="bg-info bg-opacity-10 rounded p-2 me-3">
+                            <i class="fas fa-user text-info"></i>
+                          </div>
+                          <div>
+                            <h6 class="fw-bold mb-1 text-government-primary">Andi Pratama</h6>
+                            <p class="text-muted small mb-0">Surat Keterangan Domisili</p>
+                          </div>
+                        </div>
+                        <span class="badge bg-success px-3 py-2">Selesai</span>
+                      </div>
+                    </div>
+                    <div class="list-group-item border-0 py-3">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                          <div class="bg-info bg-opacity-10 rounded p-2 me-3">
+                            <i class="fas fa-user text-info"></i>
+                          </div>
+                          <div>
+                            <h6 class="fw-bold mb-1 text-government-primary">Siti Aminah</h6>
+                            <p class="text-muted small mb-0">Surat Pengantar Nikah</p>
+                          </div>
+                        </div>
+                        <span class="badge bg-warning text-dark px-3 py-2">Tertunda</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-government-light border-0 py-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-users text-government-primary me-2"></i>
+                <h5 class="fw-bold mb-0 text-government-primary">Perangkat Desa</h5>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="list-group list-group-flush">
+                <div class="list-group-item border-0 py-3">
+                  <div class="d-flex align-items-center">
+                    <div class="position-relative me-3">
+                      <img src="https://via.placeholder.com/50" alt="Foto" class="rounded-circle border border-2 border-primary" width="50" height="50" style="object-fit: cover" />
+                      <span class="position-absolute bottom-0 end-0 bg-success border border-2 border-white rounded-circle" style="width: 15px; height: 15px"></span>
+                    </div>
+                    <div class="flex-grow-1">
+                      <h6 class="fw-bold mb-1 text-government-primary">Drs. M. Dahlan</h6>
+                      <p class="text-muted small mb-0"><i class="fas fa-user-tie me-1"></i> Kepala Desa</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="list-group-item border-0 py-3">
+                  <div class="d-flex align-items-center">
+                    <div class="position-relative me-3">
+                      <img src="https://via.placeholder.com/50" alt="Foto" class="rounded-circle border border-2 border-primary" width="50" height="50" style="object-fit: cover" />
+                      <span class="position-absolute bottom-0 end-0 bg-success border border-2 border-white rounded-circle" style="width: 15px; height: 15px"></span>
+                    </div>
+                    <div class="flex-grow-1">
+                      <h6 class="fw-bold mb-1 text-government-primary">Rina Kartika</h6>
+                      <p class="text-muted small mb-0"><i class="fas fa-user-tie me-1"></i> Sekretaris Desa</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById("statusChart").getContext("2d");
+
+        // Data statis berdasarkan struktur variabel Blade Anda
+        const dataTertunda = 12;
+        const dataDiproses = 5;
+        const dataSelesai = 133;
+        const dataDitolak = 2; // Contoh variabel ditolak
+
+        new Chart(ctx, {
+          type: "pie",
+          data: {
+            labels: ["Tertunda", "Diproses", "Selesai", "Ditolak"],
+            datasets: [
+              {
+                data: [dataTertunda, dataDiproses, dataSelesai, dataDitolak],
+                backgroundColor: [
+                  "#ffc107", // warning
+                  "#0dcaf0", // info
+                  "#198754", // success
+                  "#dc3545", // danger
+                ],
+                borderWidth: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  padding: 20,
+                },
+              },
+            },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

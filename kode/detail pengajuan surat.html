@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Pengajuan Surat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      /* Government Header & Theme */
+      .government-header {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 1.5rem;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white !important;
+      }
+
+      .card-government h4 {
+        margin-bottom: 0;
+        color: white;
+      }
+
+      /* Info Items */
+      .info-item {
+        background: #f8f9fa;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 8px;
+        border-left: 4px solid #1e3c72;
+      }
+
+      .info-label {
+        font-weight: 600;
+        color: #1e3c72;
+        margin-bottom: 0.25rem;
+      }
+
+      .info-value {
+        color: #495057;
+        margin-bottom: 0;
+      }
+
+      /* Phone Info Section */
+      .phone-info {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        border: 1px solid #1e3c72;
+        border-radius: 8px;
+        padding: 1rem;
+        height: 100%;
+      }
+
+      /* Custom Buttons */
+      .government-btn-primary {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .government-btn-primary:hover {
+        background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+        transform: translateY(-1px);
+        color: white;
+      }
+
+      .government-btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .government-btn-success:hover {
+        background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+        transform: translateY(-1px);
+        color: white;
+      }
+
+      /* Timeline Styles */
+      .timeline {
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #e9ecef;
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .timeline-marker {
+        position: absolute;
+        left: -22px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+      }
+
+      .timeline-content {
+        background: #f8f9fa;
+        padding: 10px 15px;
+        border-radius: 5px;
+      }
+
+      .timeline-title {
+        font-size: 14px;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .timeline-text {
+        font-size: 12px;
+        color: #6c757d;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body class="bg-light py-4">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-8 mb-3">
+          <div class="card shadow-sm">
+            <div class="card-header card-government d-flex justify-content-between align-items-center p-4">
+              <h4>Detail Pengajuan Surat</h4>
+              <div>
+                <button onclick="history.back()" class="btn btn-light btn-sm"><i class="bi bi-arrow-left"></i> Kembali</button>
+                <a href="#" class="btn btn-warning btn-sm text-dark"> <i class="bi bi-pencil"></i> Edit Status </a>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="info-item">
+                    <div class="info-label"><i class="bi bi-file-text me-2"></i>Jenis Surat</div>
+                    <div class="info-value">Surat Keterangan Domisili</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="info-item">
+                    <div class="info-label"><i class="bi bi-person me-2"></i>Nama Pemohon</div>
+                    <div class="info-value">John Doe</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="info-item">
+                    <div class="info-label"><i class="bi bi-card-text me-2"></i>NIK</div>
+                    <div class="info-value">3201234567890001</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="info-item">
+                    <div class="info-label"><i class="bi bi-check-circle me-2"></i>Status</div>
+                    <div class="info-value">
+                      <span class="badge bg-primary">Sedang Diproses</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="phone-info">
+                    <div class="info-label"><i class="bi bi-telephone me-2"></i>Nomor Telepon</div>
+                    <div class="info-value">
+                      <strong>081234567890</strong>
+                      <div class="mt-2">
+                        <a href="tel:081234567890" class="btn btn-sm government-btn-primary me-2"> <i class="bi bi-telephone me-1"></i>Telepon </a>
+                        <a href="https://wa.me/081234567890" target="_blank" class="btn btn-sm government-btn-success"> <i class="bi bi-whatsapp me-1"></i>WhatsApp </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="info-item">
+                    <div class="info-label"><i class="bi bi-calendar me-2"></i>Tanggal Pengajuan</div>
+                    <div class="info-value">Senin, 22 Mei 2023</div>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="my-4" />
+
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Nomor Surat:</div>
+                <div class="col-md-8">145/SKD/V/2023</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Dibuat Oleh:</div>
+                <div class="col-md-8">Admin Desa</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Diproses Oleh:</div>
+                <div class="col-md-8">Sistem Utama</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Terakhir Update:</div>
+                <div class="col-md-8">22/05/2023 14:30</div>
+              </div>
+
+              <div class="mt-4">
+                <h5><i class="bi bi-paperclip me-2"></i>Dokumen Terkait:</h5>
+                <div class="card">
+                  <div class="card-body">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <div class="card h-100 border">
+                          <div class="card-header bg-transparent py-2">
+                            <h6 class="card-title mb-0 text-truncate">KTP_Pemohon.jpg</h6>
+                          </div>
+                          <div class="card-body p-2 text-center">
+                            <i class="bi bi-file-earmark-image text-primary" style="font-size: 3rem"></i>
+                            <p class="small text-muted mt-2">Gambar Lampiran</p>
+                          </div>
+                          <div class="card-footer border-top-0 d-flex justify-content-between bg-transparent">
+                            <button class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> Lihat</button>
+                            <button class="btn btn-sm btn-secondary"><i class="bi bi-download"></i> Unduh</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 mt-2">
+                        <div class="alert alert-info py-2 mb-0"><i class="bi bi-info-circle me-2"></i> Dokumen tambahan diverifikasi.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <h5><i class="bi bi-layout-text-window-reverse me-2"></i>Template Surat:</h5>
+                <div class="card border-primary">
+                  <div class="card-body">
+                    <form id="templateForm">
+                      <div class="mb-3">
+                        <strong>Isi Paragraf:</strong><br />
+                        <small class="text-muted mb-2 d-block">
+                          <i class="bi bi-info-circle me-1"></i>
+                          Anda dapat mengedit seluruh isi paragraf ini.
+                        </small>
+                        <textarea class="form-control mb-2" rows="4">Dengan ini menerangkan bahwa John Doe yang beridentitas di atas benar-benar penduduk desa kami yang berkelakuan baik.</textarea>
+                        <div class="bg-light border p-2 small text-secondary">Preview: John Doe - Penduduk Desa.</div>
+                      </div>
+                      <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i> Simpan Perubahan</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-white">
+              <h5 class="mb-0">Aksi Cepat</h5>
+            </div>
+            <div class="card-body">
+              <button type="button" class="btn btn-info w-100 mb-2 text-white" onclick="mulaiProses()"><i class="bi bi-play-circle me-1"></i> Mulai Proses</button>
+
+              <div class="mb-2">
+                <textarea id="catatanTolak" class="form-control" rows="3" placeholder="Alasan penolakan..."></textarea>
+              </div>
+              <button type="button" class="btn btn-danger w-100 mb-3" onclick="tolakPengajuan()"><i class="bi bi-x-circle me-1"></i> Tolak Pengajuan</button>
+
+              <a href="#" class="btn btn-success w-100 mb-2"> <i class="bi bi-download me-1"></i> Download Surat </a>
+              <a href="#" class="btn btn-primary w-100 mb-2"> <i class="bi bi-printer me-1"></i> Cetak Surat </a>
+
+              <div class="alert alert-info mt-3 mb-0 py-2"><i class="bi bi-info-circle me-1"></i> Gunakan tombol di atas untuk memproses surat secara otomatis.</div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header bg-white">
+              <h6 class="mb-0">Log Aktivitas</h6>
+            </div>
+            <div class="card-body">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-marker bg-primary"></div>
+                  <div class="timeline-content">
+                    <h6 class="timeline-title">Pengajuan Dibuat</h6>
+                    <p class="timeline-text">22 Mei 2023 10:00</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-marker bg-success"></div>
+                  <div class="timeline-content">
+                    <h6 class="timeline-title">Status Diubah: Diproses</h6>
+                    <p class="timeline-text">22 Mei 2023 14:30</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      // Handle Template Form Submission
+      document.getElementById("templateForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        Swal.fire({
+          icon: "success",
+          title: "Tersimpan!",
+          text: "Perubahan template berhasil disimpan secara lokal (Demo).",
+          confirmButtonColor: "#1e3c72",
+        });
+      });
+
+      // Action Functions
+      function mulaiProses() {
+        Swal.fire({
+          title: "Mulai Proses?",
+          text: "Status akan diubah menjadi Sedang Diproses",
+          icon: "info",
+          showCancelButton: true,
+          confirmButtonColor: "#0dcaf0",
+          confirmButtonText: "Ya, Mulai!",
+        });
+      }
+
+      function tolakPengajuan() {
+        const alasan = document.getElementById("catatanTolak").value;
+        if (!alasan) {
+          Swal.fire("Gagal", "Harap isi alasan penolakan", "error");
+          return;
+        }
+        Swal.fire("Ditolak", "Pengajuan telah ditolak dengan alasan: " + alasan, "warning");
+      }
+    </script>
+  </body>
+</html>

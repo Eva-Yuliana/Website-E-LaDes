@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Lades - Sistem Pelayanan Desa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      /* --- CSS INTERNAL DARI KODE SUMBER --- */
+      .hero-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-government::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="white" opacity="0.1"><polygon points="0,0 1000,0 1000,100 0,100"/></svg>');
+        opacity: 0.1;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        transition: all 0.3s ease;
+      }
+
+      .card-government:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(30, 60, 114, 0.3);
+      }
+
+      .feature-card {
+        background: white;
+        border-left: 4px solid #2a5298;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        border-left-color: #1e3c72;
+      }
+
+      .btn-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-weight: 600;
+      }
+
+      .btn-government:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(30, 60, 114, 0.3);
+        color: white;
+      }
+
+      .section-title {
+        color: #1e3c72;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 2px;
+      }
+
+      .government-bg {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      }
+
+      .news-card {
+        transition: all 0.3s ease;
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .news-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .news-card .card-body {
+        background: linear-gradient(to top, rgba(30, 60, 114, 0.9), rgba(42, 82, 152, 0.7));
+        color: white;
+      }
+
+      .toast-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        min-width: 320px;
+        max-width: 400px;
+      }
+
+      .notification-mobile {
+        position: fixed;
+        top: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1055;
+        width: 95%;
+        max-width: 500px;
+      }
+
+      .notification-banner {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(30, 60, 114, 0.3);
+        margin-bottom: 10px;
+        animation: slideInDown 0.5s ease-out;
+        position: relative;
+        border-left: 5px solid #ffd700;
+      }
+
+      .notification-banner .close-btn {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+      }
+
+      .notification-banner .close-btn:hover {
+        opacity: 1;
+      }
+
+      .notification-content {
+        padding-right: 30px;
+      }
+
+      .notification-title {
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+
+      .notification-date {
+        font-size: 0.75rem;
+        opacity: 0.9;
+        margin-bottom: 8px;
+      }
+
+      .notification-text {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin-bottom: 0;
+      }
+
+      @keyframes slideInDown {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+
+      @keyframes slideOutUp {
+        from {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .toast-container {
+          display: none !important;
+        }
+        .notification-mobile {
+          top: 70px;
+          width: 90%;
+        }
+      }
+
+      @media (min-width: 769px) {
+        .notification-mobile {
+          display: none !important;
+        }
+      }
+
+      .stats-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1e3c72;
+      }
+
+      .icon-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+      }
+
+      /* --- FADE IN ANIMATIONS --- */
+      .fade-in-section,
+      .fade-in-up,
+      .fade-in-left,
+      .fade-in-right,
+      .fade-in-scale {
+        opacity: 0;
+        transition: all 0.8s ease-out;
+      }
+      .fade-in-section {
+        transform: translateY(50px);
+      }
+      .fade-in-up {
+        transform: translateY(30px);
+      }
+      .fade-in-left {
+        transform: translateX(-30px);
+      }
+      .fade-in-right {
+        transform: translateX(30px);
+      }
+      .fade-in-scale {
+        transform: scale(0.8);
+      }
+
+      .is-visible {
+        opacity: 1 !important;
+        transform: translate(0) scale(1) !important;
+      }
+
+      /* Stagger delays */
+      .fade-in-up:nth-child(1) {
+        transition-delay: 0.1s;
+      }
+      .fade-in-up:nth-child(2) {
+        transition-delay: 0.2s;
+      }
+      .fade-in-up:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+      .fade-in-up:nth-child(4) {
+        transition-delay: 0.4s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1051">
+      <div class="toast show toast-government shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header border-0" style="background: rgba(255, 255, 255, 0.1); color: white">
+          <i class="bi bi-megaphone me-2"></i>
+          <strong class="me-auto">Pengumuman Penting</strong>
+          <small>22 Feb 2026</small>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body text-white">
+          <strong>Pembaruan Sistem</strong>
+          <p>Layanan mandiri kini tersedia melalui aplikasi mobile.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-mobile">
+      <div class="notification-banner" id="mobile-notification-0">
+        <button class="close-btn" onclick="closeMobileNotification(0)" aria-label="Close">
+          <i class="bi bi-x"></i>
+        </button>
+        <div class="notification-content">
+          <div class="notification-title"><i class="bi bi-megaphone me-2"></i> Pengumuman Penting</div>
+          <div class="notification-date">Minggu, 22 Februari 2026</div>
+          <div class="notification-text text-white">Pembaruan Sistem: Layanan mandiri kini tersedia.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="heroSection"></div>
+
+    <section class="government-bg py-5 fade-in-section">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-md-3 col-6 mb-4 fade-in-up">
+            <div class="icon-government"><i class="bi bi-file-earmark-check"></i></div>
+            <div class="stats-number">1,240</div>
+            <p class="text-muted">Surat Terbit</p>
+          </div>
+          <div class="col-md-3 col-6 mb-4 fade-in-up">
+            <div class="icon-government"><i class="bi bi-people"></i></div>
+            <div class="stats-number">5,800</div>
+            <p class="text-muted">Penduduk Terdaftar</p>
+          </div>
+          <div class="col-md-3 col-6 mb-4 fade-in-up">
+            <div class="icon-government"><i class="bi bi-file-earmark-text"></i></div>
+            <div class="stats-number">24</div>
+            <p class="text-muted">Jenis Surat</p>
+          </div>
+          <div class="col-md-3 col-6 mb-4 fade-in-up">
+            <div class="icon-government"><i class="bi bi-clock"></i></div>
+            <div class="stats-number">24/7</div>
+            <p class="text-muted">Layanan Online</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="py-5 fade-in-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 fade-in-left">
+            <h2 class="section-title mb-4 text-start">Apa itu E-Lades?</h2>
+            <p class="text-muted mb-4" style="text-align: justify; line-height: 1.8">
+              E-Lades merupakan inovasi pelayanan publik yang mengintegrasikan seluruh layanan administrasi desa dalam satu platform digital. Sistem ini dirancang untuk meningkatkan efisiensi dan transparansi.
+            </p>
+            <div class="row mt-4">
+              <div class="col-6 mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> Pelayanan 24/7</div>
+              <div class="col-6 mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> Proses Cepat</div>
+              <div class="col-6 mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> Data Aman</div>
+              <div class="col-6 mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> Transparansi</div>
+            </div>
+          </div>
+          <div class="col-lg-6 fade-in-right">
+            <div class="feature-card h-100 p-4 shadow-lg">
+              <h3 class="text-primary mb-4"><i class="bi bi-cogs me-2"></i> Fitur Unggulan</h3>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <h6 class="mb-1">Pengajuan Online</h6>
+                  <small class="text-muted">Ajukan surat dari rumah.</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <h6 class="mb-1">Tracking Status</h6>
+                  <small class="text-muted">Pantau proses real-time.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visi-misi" class="government-bg py-5 fade-in-section">
+      <div class="container">
+        <div class="mb-5 text-center fade-in-up">
+          <h2 class="section-title">Visi & Misi</h2>
+        </div>
+        <div class="row">
+          <div class="col-lg-6 mb-4 fade-in-left">
+            <div class="card feature-card h-100 shadow-sm p-4">
+              <div class="icon-government"><i class="bi bi-eye"></i></div>
+              <h4 class="text-primary text-center">VISI</h4>
+              <p class="text-muted text-center italic">"Mewujudkan desa yang maju, mandiri, dan sejahtera melalui teknologi digital."</p>
+            </div>
+          </div>
+          <div class="col-lg-6 mb-4 fade-in-right">
+            <div class="card feature-card h-100 shadow-sm p-4">
+              <div class="icon-government"><i class="bi bi-bullseye"></i></div>
+              <h4 class="text-primary text-center">MISI</h4>
+              <ul class="list-unstyled">
+                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Mengembangkan sistem digital mudah akses</li>
+                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Meningkatkan transparansi pemerintah</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 fade-in-section">
+      <div class="container">
+        <div class="mb-5 text-center fade-in-up">
+          <h2 class="section-title">Kabar Desa Terbaru</h2>
+        </div>
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+            <div class="card news-card h-100 border-0 shadow-sm">
+              <div style="height: 200px; background: #ddd"></div>
+              <div class="card-body">
+                <h5 class="card-title">Kerja Bakti Desa</h5>
+                <p class="card-text small">Partisipasi warga dalam menjaga kebersihan lingkungan...</p>
+                <div class="text-end"><span class="btn btn-sm btn-light">Baca Selengkapnya</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-dark py-4 text-white">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <div style="height: 150px; background: #444; border-radius: 8px" class="mb-3 d-flex align-items-center justify-content-center">Peta Lokasi Desa</div>
+            <p>© 2026 E-Lades. All rights reserved</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>Prayoga Kusdiana Ikhsani</p>
+            <p><i class="bi bi-envelope"></i> ananda.aa70@gmail.com</p>
+            <a href="#" class="text-white text-decoration-none"><i class="bi bi-whatsapp"></i> +62813-5774-3268</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // ===== RENDER HERO / BERANDA =====
+        function renderHeroSection() {
+          const heroContainer = document.getElementById("heroSection");
+
+          const heroHTML = `
+      <section class="hero-government py-5 fade-in-section">
+        <div class="position-relative container py-5">
+          <div class="row align-items-center">
+            
+            <!-- Kiri: Text -->
+            <div class="col-lg-8 col-md-7 fade-in-left">
+              <h1 class="display-4 fw-bold mb-4">
+                <i class="bi bi-bank me-3"></i> E-LaDeS
+              </h1>
+
+              <h4 class="mb-4">
+                Sistem Pelayanan Administrasi Desa Terpadu
+              </h4>
+
+              <p class="lead mb-4">
+                Memberikan pelayanan terbaik kepada masyarakat melalui sistem digital yang modern,
+                transparan, dan mudah diakses. Wujudkan desa yang maju dan berkelanjutan.
+              </p>
+
+              <div class="d-flex flex-wrap gap-3">
+                <a class="btn btn-light btn-lg px-4 py-3" href="#">
+                  <i class="bi bi-file-earmark-text me-2"></i>
+                  Pengajuan Surat Online
+                </a>
+
+                <a class="btn btn-outline-light btn-lg px-4 py-3" href="#tentang">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Pelajari Lebih Lanjut
+                </a>
+              </div>
+            </div>
+
+            <!-- Kanan: Icon -->
+            <div class="col-lg-4 col-md-5 text-center fade-in-right">
+              <div class="rounded-circle d-inline-block bg-white bg-opacity-10 p-5 fade-in-scale">
+                <i class="bi bi-building text-white" style="font-size: 8rem"></i>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    `;
+
+          heroContainer.innerHTML = heroHTML;
+        }
+
+        // ===== ANIMASI FADE-IN =====
+        function initFadeAnimation() {
+          const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              }
+            });
+          }, observerOptions);
+
+          const elements = document.querySelectorAll(".fade-in-section, .fade-in-left, .fade-in-right, .fade-in-scale");
+
+          elements.forEach((el) => observer.observe(el));
+        }
+
+        // ===== INISIALISASI =====
+        renderHeroSection();
+        initFadeAnimation();
+      });
+
+      function closeMobileNotification(index) {
+        const notification = document.getElementById("mobile-notification-" + index);
+        if (notification) {
+          notification.style.animation = "slideOutUp 0.3s ease-in";
+          setTimeout(() => {
+            notification.remove();
+          }, 300);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Auto close mobile notifications
+        const notifications = document.querySelectorAll(".notification-banner");
+        notifications.forEach((notification, index) => {
+          setTimeout(
+            () => {
+              if (notification.parentNode) closeMobileNotification(index);
+            },
+            8000 + index * 1000,
+          );
+        });
+
+        // Intersection Observer for Fade-in effects
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("is-visible");
+          });
+        }, observerOptions);
+
+        const fadeElements = document.querySelectorAll(".fade-in-section, .fade-in-up, .fade-in-left, .fade-in-right, .fade-in-scale");
+        fadeElements.forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>

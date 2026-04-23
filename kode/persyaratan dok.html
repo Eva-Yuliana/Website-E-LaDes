@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persyaratan Dokumen - Admin Desa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-color: #f8f9fc;
+        padding: 40px 20px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        max-width: 800px;
+        margin: auto;
+      }
+
+      .card-header {
+        background-color: #f8f9fc;
+        border-bottom: 1px solid #e3e6f0;
+        padding: 1rem 1.35rem;
+        border-top-left-radius: 12px !important;
+        border-top-right-radius: 12px !important;
+      }
+
+      .card-title {
+        color: #4e73df;
+        font-weight: 700;
+        margin-bottom: 0;
+      }
+
+      .input-group-text {
+        background-color: #eaecf4;
+        border-color: #d1d3e2;
+        color: #4e73df;
+      }
+
+      .form-control {
+        border-color: #d1d3e2;
+      }
+
+      .form-control:focus {
+        border-color: #bac8f3;
+        box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+      }
+
+      /* Animation untuk item baru */
+      .persyaratan-item {
+        animation: fadeIn 0.4s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .btn-success {
+        background-color: #1cc88a;
+        border-color: #1cc88a;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        transition: all 0.3s;
+      }
+
+      .btn-success:hover {
+        background-color: #17a673;
+        border-color: #169b6b;
+        transform: translateY(-1px);
+      }
+
+      .btn-outline-danger {
+        border-color: #e74a3b;
+        color: #e74a3b;
+      }
+
+      .btn-outline-danger:hover {
+        background-color: #e74a3b;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Persyaratan Dokumen</h5>
+        </div>
+        <div class="card-body">
+          <p class="text-muted mb-3">Masukkan persyaratan dokumen yang harus dilampirkan oleh pemohon untuk jenis surat ini.</p>
+
+          <form id="persyaratan-form">
+            <div id="persyaratan-items">
+              <div class="persyaratan-item mb-3">
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-file-earmark"></i></span>
+                  <input type="text" name="persyaratan[]" class="form-control" placeholder="Contoh: Fotokopi KTP" value="" />
+                  <button type="button" class="btn btn-outline-danger remove-persyaratan">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <button type="button" class="btn btn-sm btn-success" id="add-persyaratan"><i class="bi bi-plus-circle me-1"></i> Tambah Persyaratan</button>
+
+              <button type="submit" class="btn btn-sm btn-primary px-4">Simpan Perubahan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        /**
+         * FUNGSI: Tambah Baris Persyaratan
+         */
+        $("#add-persyaratan").click(function () {
+          const html = `
+                <div class="persyaratan-item mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-file-earmark"></i></span>
+                        <input type="text" name="persyaratan[]" class="form-control" 
+                            placeholder="Contoh: Fotokopi Kartu Keluarga">
+                        <button type="button" class="btn btn-outline-danger remove-persyaratan">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+          const $newItem = $(html).hide();
+          $("#persyaratan-items").append($newItem);
+          $newItem.fadeIn(400);
+        });
+
+        /**
+         * FUNGSI: Hapus Baris Persyaratan
+         * Menggunakan event delegation karena elemen dibuat dinamis
+         */
+        $(document).on("click", ".remove-persyaratan", function () {
+          const itemCount = $(".persyaratan-item").length;
+
+          if (itemCount > 1) {
+            $(this)
+              .closest(".persyaratan-item")
+              .fadeOut(300, function () {
+                $(this).remove();
+              });
+          } else {
+            // Jika tinggal satu, jangan hapus, tapi kosongkan value-nya
+            $(this).closest(".persyaratan-item").find("input").val("");
+            alert("Minimal harus ada satu baris persyaratan.");
+          }
+        });
+
+        /**
+         * FUNGSI: Handle Submit (Simulasi)
+         */
+        $("#persyaratan-form").on("submit", function (e) {
+          e.preventDefault();
+          const values = $("input[name='persyaratan[]']")
+            .map(function () {
+              return $(this).val();
+            })
+            .get();
+
+          console.log("Data Persyaratan:", values);
+          alert("Data berhasil dikumpulkan ke console!");
+        });
+      });
+    </script>
+  </body>
+</html>

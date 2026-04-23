@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buat Surat - Preview Tampilan</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      /* CSS Khusus berdasarkan class di kode Blade Anda */
+      body {
+        background-color: #f8f9fc;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .bg-gradient-primary {
+        background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+      }
+
+      .section-header {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #e3e6f0;
+        padding-bottom: 0.5rem;
+      }
+
+      .section-title {
+        color: #4e73df;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 0.05rem;
+        margin: 0;
+      }
+
+      .required-asterisk {
+        color: #e74a3b;
+      }
+
+      .form-group-spacing {
+        margin-bottom: 1rem;
+      }
+
+      .government-btn-outline {
+        color: #4e73df;
+        border: 1px solid #4e73df;
+        background-color: transparent;
+        transition: all 0.3s;
+      }
+
+      .government-btn-outline:hover {
+        background-color: #4e73df;
+        color: white;
+      }
+
+      .card {
+        border-radius: 0.75rem;
+        border: none;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #bac8f3;
+        box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+      }
+
+      /* Simulasi Invalid Feedback */
+      .invalid-feedback {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid py-4">
+      <div class="card card-government p-3 mb-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h1 class="h3 mb-0 text-white">Buat Surat: Nama Jenis Surat</h1>
+            <p class="mb-0 text-white-50">Formulir Pembuatan Surat Resmi</p>
+          </div>
+          <a href="#" class="btn btn-light btn-icon-split">
+            <span class="icon text-dark">
+              <i class="bi bi-arrow-left"></i>
+            </span>
+            <span class="text">Kembali</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card shadow">
+        <div class="card-header bg-gradient-primary text-white py-3">
+          <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Form Pengisian Data Surat</h5>
+        </div>
+
+        <div class="card-body px-4">
+          <form id="suratForm" action="#" method="POST">
+            <div class="section-header">
+              <h6 class="section-title"><i class="bi bi-person me-2"></i>Informasi Pemohon</h6>
+            </div>
+
+            <div class="row form-group-spacing">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="nik" class="form-label"> <i class="bi bi-card-text me-1"></i>NIK <span class="required-asterisk">*</span> </label>
+                  <input type="text" class="form-control" id="nik" name="nik" placeholder="Masukkan NIK pemohon" required />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="nama_pemohon" class="form-label"> <i class="bi bi-person-fill me-1"></i>Nama Pemohon <span class="required-asterisk">*</span> </label>
+                  <input type="text" class="form-control" id="nama_pemohon" name="nama_pemohon" placeholder="Masukkan nama lengkap pemohon" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="row form-group-spacing">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="nomor_telp" class="form-label"> <i class="bi bi-telephone me-1"></i>Nomor Telepon </label>
+                  <input type="text" class="form-control" id="nomor_telp" name="nomor_telp" value="08123456789" readonly />
+                  <small class="form-text text-muted">Diambil dari data pengajuan</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-header">
+              <h6 class="section-title"><i class="bi bi-card-text me-2"></i>Informasi Tambahan</h6>
+            </div>
+
+            <div class="row form-group-spacing">
+              <div class="col-md-6 mb-3">
+                <label for="jenis_kelamin" class="form-label"> <i class="bi bi-pencil me-1"></i>Jenis Kelamin <span class="required-asterisk">*</span> </label>
+                <select class="form-select select-lainnya" id="jenis_kelamin" name="jenis_kelamin" required>
+                  <option value="">Pilih Jenis Kelamin</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <div class="lainnya-input" style="display: none; margin-top: 10px"></div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="pekerjaan" class="form-label"> <i class="bi bi-pencil me-1"></i>Pekerjaan <span class="required-asterisk">*</span> </label>
+                <select class="form-select select-lainnya" id="pekerjaan" name="pekerjaan" required>
+                  <option value="">Pilih Pekerjaan</option>
+                  <option value="PNS">PNS</option>
+                  <option value="Wiraswasta">Wiraswasta</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <div class="lainnya-input" style="display: none; margin-top: 10px"></div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="nama" class="form-label"> <i class="bi bi-pencil me-1"></i>Nama Lengkap (Otomatis) </label>
+                <input type="text" class="form-control" id="nama" name="nama" />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="alamat" class="form-label"> <i class="bi bi-pencil me-1"></i>Alamat Lengkap </label>
+                <textarea class="form-control" id="alamat" name="alamat" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12">
+                <hr class="my-4" />
+                <div class="d-flex justify-content-between">
+                  <button type="button" class="btn government-btn-outline" onclick="previewSurat()"><i class="bi bi-eye me-2"></i>Preview Surat</button>
+
+                  <div>
+                    <a href="#" class="btn btn-secondary me-2"> <i class="bi bi-x-circle me-2"></i>Batal </a>
+                    <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-printer me-2"></i>Cetak Surat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function previewSurat() {
+        const form = document.getElementById("suratForm");
+        const formData = new FormData(form);
+
+        // Simulasi URL Preview (karena ini statis)
+        const params = new URLSearchParams(formData).toString();
+        alert("Membuka Preview dengan data:\n" + params);
+
+        // Kode asli Anda:
+        // window.open('URL_PREVIEW?' + params, '_blank', 'width=800,height=600,scrollbars=yes,resizable=yes');
+      }
+
+      // Handle "Lainnya" select functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const selectElements = document.querySelectorAll("select.select-lainnya");
+
+        selectElements.forEach((select) => {
+          let lainnyaDiv = select.parentElement.querySelector(".lainnya-input");
+
+          function checkLainnya() {
+            const selectedOption = select.options[select.selectedIndex];
+            const val = (selectedOption.value || "").toLowerCase().trim();
+            const text = (selectedOption.text || "").toLowerCase().trim();
+
+            if (val === "lainnya" || text === "lainnya" || val.includes("lainnya") || text.includes("lainnya")) {
+              // Pastikan input dibuat jika belum ada
+              const existingInput = lainnyaDiv.querySelector('input[name="' + select.name + '_lainnya"]');
+              if (!existingInput) {
+                lainnyaDiv.innerHTML = `
+                                <input type='text' class='form-control' name='${select.name}_lainnya' 
+                                    placeholder='Sebutkan lainnya...' value='' required>
+                            `;
+              }
+              lainnyaDiv.style.display = "block";
+            } else {
+              lainnyaDiv.innerHTML = "";
+              lainnyaDiv.style.display = "none";
+            }
+          }
+
+          select.addEventListener("change", checkLainnya);
+          checkLainnya(); // Cek saat halaman dimuat
+        });
+      });
+
+      // One-way binding: Nama Pemohon -> Nama / Nama Lengkap
+      document.addEventListener("DOMContentLoaded", function () {
+        const namaPemohonInput = document.getElementById("nama_pemohon");
+        if (namaPemohonInput) {
+          namaPemohonInput.addEventListener("input", function () {
+            const value = this.value;
+
+            // Daftar target field yang akan diisi otomatis
+            const targetNames = ["nama", "nama_lengkap"];
+
+            targetNames.forEach((name) => {
+              const targetInput = document.querySelector(`input[name="${name}"]`);
+              if (targetInput) {
+                targetInput.value = value;
+              }
+
+              const targetTextarea = document.querySelector(`textarea[name="${name}"]`);
+              if (targetTextarea) {
+                targetTextarea.value = value;
+              }
+            });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

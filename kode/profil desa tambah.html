@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buat Profil Desa Baru - Sistem Informasi Desa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      :root {
+        --gov-primary: #1e3c72;
+        --gov-secondary: #2a5298;
+        --bs-primary: #4e73df;
+      }
+
+      body {
+        background-color: #f0f2f5;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+
+      /* Card Styling */
+      .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .card-header {
+        background: linear-gradient(135deg, var(--gov-primary) 0%, var(--gov-secondary) 100%);
+        color: white;
+        padding: 1.25rem;
+        border-bottom: none;
+      }
+
+      .card-header h5 {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      /* Form Styling */
+      .form-label {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-control {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s ease;
+      }
+
+      .form-control:focus {
+        border-color: var(--bs-primary);
+        box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.2);
+      }
+
+      /* Required Marker */
+      .form-label::after {
+        content: " *";
+        color: #e53e3e;
+      }
+
+      /* Button Styling */
+      .btn-primary {
+        background-color: var(--bs-primary);
+        border-color: var(--bs-primary);
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #2e59d9;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Section Header in Form */
+      .section-divider {
+        position: relative;
+        margin: 2rem 0 1.5rem;
+        text-align: center;
+      }
+
+      .section-divider::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: #e2e8f0;
+        z-index: 1;
+      }
+
+      .section-divider span {
+        position: relative;
+        background-color: #ffffff;
+        padding: 0 1rem;
+        color: #718096;
+        font-size: 0.875rem;
+        font-weight: 500;
+        z-index: 2;
+      }
+
+      /* Error States (Simulasi Laravel Error) */
+      .is-invalid {
+        border-color: #e53e3e !important;
+      }
+
+      .invalid-feedback {
+        font-size: 0.85rem;
+        color: #e53e3e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <div class="col-md-10">
+          <div class="card shadow">
+            <div class="card-header d-flex align-items-center">
+              <i class="bi bi-plus-circle-dotted me-2 fs-4"></i>
+              <h5 class="mb-0">Buat Profil Desa Baru</h5>
+            </div>
+
+            <div class="card-body p-4 p-lg-5">
+              <form id="formProfilDesa" action="#" method="POST" novalidate>
+                <div class="row">
+                  <div class="col-md-6 px-lg-4">
+                    <h6 class="text-primary fw-bold mb-4"><i class="bi bi-map me-2"></i>Wilayah Administrasi</h6>
+
+                    <div class="mb-3">
+                      <label for="nama_desa" class="form-label">Nama Desa</label>
+                      <input type="text" class="form-control" id="nama_desa" name="nama_desa" placeholder="Masukkan nama desa" required />
+                      <div class="invalid-feedback">Nama desa wajib diisi.</div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="nama_kecamatan" class="form-label">Nama Kecamatan</label>
+                      <input type="text" class="form-control" id="nama_kecamatan" name="nama_kecamatan" placeholder="Masukkan nama kecamatan" required />
+                      <div class="invalid-feedback">Nama kecamatan wajib diisi.</div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="nama_kabupaten" class="form-label">Nama Kabupaten</label>
+                      <input type="text" class="form-control" id="nama_kabupaten" name="nama_kabupaten" placeholder="Masukkan nama kabupaten" required />
+                      <div class="invalid-feedback">Nama kabupaten wajib diisi.</div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="nama_provinsi" class="form-label">Nama Provinsi</label>
+                      <input type="text" class="form-control" id="nama_provinsi" name="nama_provinsi" placeholder="Masukkan nama provinsi" required />
+                      <div class="invalid-feedback">Nama provinsi wajib diisi.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 px-lg-4 mt-4 mt-md-0">
+                    <h6 class="text-primary fw-bold mb-4"><i class="bi bi-person-vcard me-2"></i>Detail & Aparatur</h6>
+
+                    <div class="mb-3">
+                      <label for="alamat_desa" class="form-label">Alamat Desa</label>
+                      <textarea class="form-control" id="alamat_desa" name="alamat_desa" rows="3" placeholder="Jl. Raya Desa No. ..." required></textarea>
+                      <div class="invalid-feedback">Alamat lengkap desa wajib diisi.</div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="nama_kepala_desa" class="form-label">Nama Kepala Desa</label>
+                      <input type="text" class="form-control" id="nama_kepala_desa" name="nama_kepala_desa" placeholder="Nama lengkap & gelar" required />
+                      <div class="invalid-feedback">Nama kepala desa wajib diisi.</div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="nip_kepala_desa" class="form-label">NIP Kepala Desa</label>
+                      <input type="text" class="form-control" id="nip_kepala_desa" name="nip_kepala_desa" placeholder="18 digit angka" required />
+                      <div class="invalid-feedback">NIP kepala desa wajib diisi.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-divider">
+                  <span>Konfirmasi Data</span>
+                </div>
+
+                <div class="row">
+                  <div class="col-12 text-end mt-3">
+                    <button type="reset" class="btn btn-light border me-2"><i class="bi bi-arrow-counterclockwise me-2"></i>Reset</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-2"></i>Buat Profil Desa</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <p class="text-center text-muted mt-4 small">Pastikan semua data bertanda bintang (*) telah diisi dengan benar sebelum menyimpan.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Client-side Validation Logic
+      (function () {
+        "use strict";
+
+        const form = document.getElementById("formProfilDesa");
+
+        form.addEventListener(
+          "submit",
+          function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+
+            form.classList.add("was-validated");
+          },
+          false,
+        );
+
+        // Logic tambahan: Hanya izinkan angka untuk NIP
+        const nipInput = document.getElementById("nip_kepala_desa");
+        nipInput.addEventListener("input", function (e) {
+          this.value = this.value.replace(/[^0-9]/g, "");
+        });
+      })();
+    </script>
+  </body>
+</html>

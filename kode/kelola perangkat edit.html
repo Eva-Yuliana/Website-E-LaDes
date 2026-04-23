@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Perangkat | e-LaDeS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      :root {
+        --gov-primary: #003366;
+        --gov-gradient: linear-gradient(135deg, #003366 0%, #00509e 100%);
+        --bs-primary: #4e73df;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        padding-bottom: 50px;
+      }
+
+      /* Header Style */
+      .card-government {
+        background: var(--gov-gradient);
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
+      }
+
+      /* Card Customization */
+      .card {
+        border: none;
+        border-radius: 12px;
+      }
+      .card-header {
+        border-top-left-radius: 12px !important;
+        border-top-right-radius: 12px !important;
+      }
+      .bg-gradient-primary {
+        background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+      }
+      .bg-gradient-info {
+        background: linear-gradient(180deg, #36b9cc 10%, #258391 100%);
+      }
+
+      /* Form Styling */
+      .section-title {
+        color: var(--gov-primary);
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .form-label {
+        font-weight: 600;
+        color: #444;
+      }
+      .input-group-text {
+        background-color: #f8f9fc;
+        color: #4e73df;
+      }
+
+      /* Image Preview Circle */
+      .image-preview-container {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        background-color: #eaecf4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #e3e6f0;
+      }
+
+      /* Button Icon Split */
+      .btn-icon-split {
+        padding: 0;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: stretch;
+        transition: all 0.2s;
+      }
+      .btn-icon-split .icon {
+        background: rgba(0, 0, 0, 0.15);
+        padding: 0.5rem 0.75rem;
+        display: flex;
+        align-items: center;
+      }
+      .btn-icon-split .text {
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+      }
+
+      /* Sidebar Info Styling */
+      .img-thumbnail {
+        padding: 0.25rem;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid py-4">
+      <div class="card card-government p-3 mb-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h1 class="h3 mb-0 text-white fw-bold">Edit Perangkat</h1>
+            <p class="mb-0 text-white-50">Perbarui data perangkat: Budi Santoso</p>
+          </div>
+          <a href="#" class="btn btn-light btn-icon-split">
+            <span class="icon text-dark">
+              <i class="bi bi-arrow-left"></i>
+            </span>
+            <span class="text">Kembali</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8">
+          <div class="card shadow mb-4">
+            <div class="card-header bg-gradient-primary text-white py-3">
+              <h5 class="mb-0 fw-bold"><i class="bi bi-person-gear me-2"></i>Formulir Edit Perangkat</h5>
+            </div>
+
+            <div class="card-body p-4">
+              <form id="editForm">
+                <div class="row mb-4">
+                  <label for="foto" class="col-md-3 form-label">Foto Profil</label>
+                  <div class="col-md-9">
+                    <div class="d-flex align-items-center">
+                      <div class="me-3 mb-3" id="imagePreview">
+                        <div class="image-preview-container">
+                          <i class="bi bi-person text-muted" style="font-size: 2.5rem"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1">
+                        <input type="file" class="form-control" id="foto" name="foto" accept="image/*" />
+                        <div class="form-text">Format: JPG, PNG, GIF. Maks: 2MB</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-header border-bottom pb-2 mb-3">
+                  <h6 class="section-title fw-bold"><i class="bi bi-card-list me-2"></i>Informasi Akun</h6>
+                </div>
+
+                <div class="row mb-3">
+                  <label for="name" class="col-md-3 col-form-label form-label">Nama Lengkap *</label>
+                  <div class="col-md-9">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <input type="text" class="form-control" id="name" name="name" value="Budi Santoso" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <label for="email" class="col-md-3 col-form-label form-label">Email *</label>
+                  <div class="col-md-9">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                      <input type="email" class="form-control" id="email" name="email" value="budi.santoso@desa.go.id" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <label for="no_telp" class="col-md-3 col-form-label form-label">No. Telepon</label>
+                  <div class="col-md-9">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                      <input type="text" class="form-control" id="no_telp" name="no_telp" value="081234567890" />
+                    </div>
+                    <div class="form-text">Contoh: 081234567890</div>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <label for="role" class="col-md-3 col-form-label form-label">Role *</label>
+                  <div class="col-md-9">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                      <select class="form-select" id="role" name="role" required>
+                        <option value="perangkat" selected>Perangkat</option>
+                        <option value="admin">Admin</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-header border-bottom pb-2 mb-3 mt-4">
+                  <h6 class="section-title fw-bold"><i class="bi bi-key me-2"></i>Keamanan Akun</h6>
+                  <p class="text-muted small">Kosongkan kolom password jika tidak ingin mengubahnya</p>
+                </div>
+
+                <div class="row mb-3">
+                  <label for="password" class="col-md-3 col-form-label form-label">Password Baru</label>
+                  <div class="col-md-9">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                      <input type="password" class="form-control" id="password" name="password" />
+                      <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <label for="password_confirmation" class="col-md-3 col-form-label form-label">Konfirmasi Password</label>
+                  <div class="col-md-9">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-shield"></i></span>
+                      <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" />
+                      <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password_confirmation">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-header border-bottom pb-2 mb-3 mt-4">
+                  <h6 class="section-title fw-bold"><i class="bi bi-briefcase me-2"></i>Informasi Jabatan</h6>
+                </div>
+
+                <div class="row mb-4">
+                  <label for="jabatan" class="col-md-3 col-form-label form-label">Jabatan</label>
+                  <div class="col-md-9">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-briefcase"></i></span>
+                      <input type="text" class="form-control" id="jabatan" name="jabatan" value="Sekretaris Desa" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mt-4">
+                  <div class="col-md-9 offset-md-3">
+                    <div class="card bg-light border p-3">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <button type="submit" class="btn btn-primary btn-icon-split">
+                          <span class="icon text-white">
+                            <i class="bi bi-save"></i>
+                          </span>
+                          <span class="text">Perbarui Data Perangkat</span>
+                        </button>
+                        <a href="#" class="btn btn-secondary fw-600"> <i class="bi bi-arrow-left me-2"></i>Kembali </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow mb-4">
+            <div class="card-header bg-gradient-info text-white py-3">
+              <h5 class="mb-0 fw-bold"><i class="bi bi-person-badge me-2"></i>Informasi Perangkat</h5>
+            </div>
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 120px; height: 120px; border: 4px solid #fff; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1)">
+                  <i class="bi bi-person text-secondary" style="font-size: 3.5rem"></i>
+                </div>
+                <h5 class="mb-0 fw-bold">Budi Santoso</h5>
+                <p class="text-muted">Sekretaris Desa</p>
+              </div>
+
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex px-0 py-3">
+                  <i class="bi bi-envelope text-primary me-3 fs-4"></i>
+                  <div>
+                    <small class="text-muted d-block">Email</small>
+                    <strong class="text-dark">budi.santoso@desa.go.id</strong>
+                  </div>
+                </li>
+                <li class="list-group-item d-flex px-0 py-3">
+                  <i class="bi bi-phone text-primary me-3 fs-4"></i>
+                  <div>
+                    <small class="text-muted d-block">No. Telepon</small>
+                    <strong class="text-dark">081234567890</strong>
+                  </div>
+                </li>
+                <li class="list-group-item d-flex px-0 py-3">
+                  <i class="bi bi-shield-lock text-primary me-3 fs-4"></i>
+                  <div>
+                    <small class="text-muted d-block">Role</small>
+                    <span class="badge bg-primary mt-1">Perangkat</span>
+                  </div>
+                </li>
+                <li class="list-group-item d-flex px-0 py-3">
+                  <i class="bi bi-calendar3 text-primary me-3 fs-4"></i>
+                  <div>
+                    <small class="text-muted d-block">Terdaftar sejak</small>
+                    <strong class="text-dark">21 Feb 2026</strong>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // 1. Image Preview Logic
+        const fotoInput = document.getElementById("foto");
+        const previewDiv = document.getElementById("imagePreview");
+
+        fotoInput.onchange = function (event) {
+          const file = event.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              previewDiv.innerHTML = `
+                        <div class="image-preview-container">
+                            <img src="${e.target.result}" style="object-fit: cover; width: 100%; height: 100%;">
+                        </div>
+                    `;
+            };
+            reader.readAsDataURL(file);
+          }
+        };
+
+        // 2. Toggle Password Visibility Logic
+        const toggleButtons = document.querySelectorAll(".toggle-password");
+
+        toggleButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const targetId = this.getAttribute("data-target");
+            const passwordInput = document.getElementById(targetId);
+            const icon = this.querySelector("i");
+
+            if (passwordInput.type === "password") {
+              passwordInput.type = "text";
+              icon.classList.replace("bi-eye", "bi-eye-slash");
+            } else {
+              passwordInput.type = "password";
+              icon.classList.replace("bi-eye-slash", "bi-eye");
+            }
+          });
+        });
+
+        // 3. Form Submit Simulation
+        document.getElementById("editForm").onsubmit = function (e) {
+          e.preventDefault();
+          alert("Simulasi: Data perangkat sedang diperbarui...");
+        };
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kabar Desa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+    <style>
+      /* --- CUSTOM CSS DARI KODE ASLI --- */
+      body {
+        background-color: #f4f7fa;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        box-shadow: 0 8px 25px rgba(30, 60, 114, 0.3);
+      }
+
+      .text-government-primary {
+        color: #1e3c72 !important;
+      }
+
+      .bg-government-light {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+      }
+
+      .kabar-card {
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .kabar-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .kabar-image {
+        height: 200px;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .kabar-date {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .btn-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .btn-government:hover {
+        background: linear-gradient(135deg, #163056 0%, #1e4176 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(30, 60, 114, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid px-4 py-3">
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card card-government">
+            <div class="card-body py-4">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <h2 class="fw-bold mb-2">
+                    <i class="fas fa-newspaper me-2"></i>
+                    Kabar Desa
+                  </h2>
+                  <p class="mb-0 opacity-75">Berita dan informasi terkini dari desa</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                  <a href="#" class="btn btn-light btn-lg">
+                    <i class="fas fa-plus me-2"></i>
+                    Tambah Kabar Desa
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="card kabar-card h-100">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1000&auto=format&fit=crop" alt="Rapat Desa" class="kabar-image" />
+
+            <div class="card-body d-flex flex-column p-4">
+              <div class="mb-2">
+                <span class="kabar-date">
+                  <i class="fas fa-calendar-alt me-1"></i>
+                  20 Februari 2026
+                </span>
+              </div>
+
+              <h5 class="card-title text-government-primary fw-bold mb-2">Musyawarah Perencanaan Pembangunan Desa 2026</h5>
+
+              <p class="card-text text-muted flex-grow-1">Pemerintah desa mengadakan musyawarah bersama warga untuk menentukan prioritas pembangunan infrastruktur dan pemberdayaan ekonomi masyarakat...</p>
+
+              <div class="mt-auto">
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="#" class="btn btn-government btn-sm">
+                    <i class="bi bi-eye me-1"></i>
+                    Lihat Detail
+                  </a>
+
+                  <div class="btn-group">
+                    <a href="#" class="btn btn-outline-warning btn-sm">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <button class="btn btn-outline-danger btn-sm" onclick="return confirm('Yakin hapus kabar desa ini?');">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card kabar-card h-100">
+            <div class="kabar-image bg-government-light d-flex align-items-center justify-content-center">
+              <i class="fas fa-image text-government-primary fs-1 opacity-50"></i>
+            </div>
+
+            <div class="card-body d-flex flex-column p-4">
+              <div class="mb-2">
+                <span class="kabar-date">
+                  <i class="fas fa-calendar-alt me-1"></i>
+                  18 Februari 2026
+                </span>
+              </div>
+
+              <h5 class="card-title text-government-primary fw-bold mb-2">Pengumuman Jadwal Posyandu Balita dan Lansia</h5>
+
+              <p class="card-text text-muted flex-grow-1">Diberitahukan kepada seluruh warga bahwa kegiatan rutin Posyandu akan dilaksanakan serentak di setiap dusun mulai pukul 08.00 WIB...</p>
+
+              <div class="mt-auto">
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="#" class="btn btn-government btn-sm">
+                    <i class="bi bi-eye me-1"></i>
+                    Lihat Detail
+                  </a>
+
+                  <div class="btn-group">
+                    <a href="#" class="btn btn-outline-warning btn-sm">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <button class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card kabar-card h-100">
+            <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?q=80&w=1000&auto=format&fit=crop" alt="Penyaluran BLT" class="kabar-image" />
+
+            <div class="card-body d-flex flex-column p-4">
+              <div class="mb-2">
+                <span class="kabar-date">
+                  <i class="fas fa-calendar-alt me-1"></i>
+                  15 Februari 2026
+                </span>
+              </div>
+
+              <h5 class="card-title text-government-primary fw-bold mb-2">Penyaluran Bantuan Langsung Tunai (BLT) Tahap I</h5>
+
+              <p class="card-text text-muted flex-grow-1">Penyaluran BLT Dana Desa tahap pertama telah selesai dibagikan kepada Keluarga Penerima Manfaat (KPM) dengan tertib dan lancar...</p>
+
+              <div class="mt-auto">
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="#" class="btn btn-government btn-sm">
+                    <i class="bi bi-eye me-1"></i>
+                    Lihat Detail
+                  </a>
+                  <div class="btn-group">
+                    <a href="#" class="btn btn-outline-warning btn-sm">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <button class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Penanganan konfirmasi hapus sederhana
+      document.addEventListener("DOMContentLoaded", function () {
+        const deleteButtons = document.querySelectorAll(".btn-outline-danger");
+        deleteButtons.forEach((btn) => {
+          btn.addEventListener("click", function (e) {
+            if (!confirm("Yakin hapus kabar desa ini?")) {
+              e.preventDefault();
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

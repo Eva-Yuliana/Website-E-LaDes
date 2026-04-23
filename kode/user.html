@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Perangkat | e-LaDeS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      :root {
+        --gov-primary: #003366;
+        --gov-gradient: linear-gradient(135deg, #003366 0%, #00509e 100%);
+      }
+
+      body {
+        background-color: #f4f6f9;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        padding-bottom: 50px;
+      }
+
+      /* Page Header Style */
+      .card-government {
+        background: #003366;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
+      }
+
+      /* Button Icon Split Style */
+      .btn-icon-split {
+        padding: 0;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: stretch;
+        background: #fff;
+        border: none;
+        transition: all 0.2s;
+      }
+      .btn-icon-split:hover {
+        background: #f8f9fa;
+        transform: translateY(-1px);
+      }
+      .btn-icon-split .icon {
+        background: rgba(0, 0, 0, 0.05);
+        padding: 0.5rem 0.75rem;
+        display: flex;
+        align-items: center;
+      }
+      .btn-icon-split .text {
+        padding: 0.5rem 0.75rem;
+        font-weight: 600;
+      }
+
+      /* Table Styling */
+      .card {
+        border-radius: 10px;
+        border: none;
+      }
+      .bg-gradient-primary {
+        background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+      }
+      .shadow {
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+      }
+
+      .table-government thead th {
+        background-color: #f8f9fc;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+        color: #4e73df;
+        border-bottom: 2px solid #e3e6f0;
+        padding: 15px;
+      }
+
+      .table-government tbody td {
+        padding: 15px;
+        color: #5a5c69;
+        vertical-align: middle;
+      }
+
+      /* Badge Styling */
+      .badge {
+        font-weight: 600;
+        padding: 0.5em 0.8em;
+      }
+
+      /* Action Buttons */
+      .btn-group .btn {
+        margin: 0 2px;
+        border-radius: 5px !important;
+      }
+
+      /* Pagination Style */
+      .pagination .page-link {
+        color: var(--gov-primary);
+        border-radius: 5px;
+        margin: 0 2px;
+      }
+      .pagination .page-item.active .page-link {
+        background-color: var(--gov-primary);
+        border-color: var(--gov-primary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid py-4">
+      <div class="card card-government mb-4 p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h1 class="h3 mb-0 text-white fw-bold">Kelola Perangkat</h1>
+            <p class="text-white-50 mb-0">Manajemen data perangkat desa</p>
+          </div>
+          <a href="#" class="btn btn-light btn-icon-split">
+            <span class="icon text-dark">
+              <i class="bi bi-plus-circle"></i>
+            </span>
+            <span class="text">Tambah Perangkat</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-gradient-primary py-3 text-white">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-people me-2"></i>Daftar Perangkat Desa</h5>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div id="alertPlaceholder">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                  <i class="bi bi-check-circle me-2"></i>
+                  Data perangkat berhasil diperbarui!
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table id="userTable" class="table table-striped table-hover table-government align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th width="5%">No</th>
+                      <th width="30%">Nama</th>
+                      <th width="20%">Email</th>
+                      <th width="15%">Role</th>
+                      <th width="15%">Dibuat</th>
+                      <th width="15%">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="flex-shrink-0">
+                            <img src="https://ui-avatars.com/api/?name=Admin+Desa&background=4e73df&color=fff" class="rounded-circle shadow-sm" width="40" height="40" />
+                          </div>
+                          <div class="ms-3">
+                            <h6 class="mb-0 fw-bold text-dark">Admin Desa</h6>
+                            <small class="text-muted">Kepala Desa</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>admin@desa.go.id</td>
+                      <td><span class="badge bg-danger">Admin</span></td>
+                      <td>20/02/2026</td>
+                      <td>
+                        <div class="btn-group" role="group">
+                          <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="Edit Perangkat">
+                            <i class="bi bi-pencil"></i>
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>2</td>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="flex-shrink-0">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1)">
+                              <i class="bi bi-person"></i>
+                            </div>
+                          </div>
+                          <div class="ms-3">
+                            <h6 class="mb-0 fw-bold text-dark">Budi Santoso</h6>
+                            <small class="text-muted">Sekretaris Desa</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>budi@desa.go.id</td>
+                      <td><span class="badge bg-primary">Perangkat</span></td>
+                      <td>21/02/2026</td>
+                      <td>
+                        <div class="btn-group" role="group">
+                          <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="Edit Perangkat">
+                            <i class="bi bi-pencil"></i>
+                          </a>
+                          <button type="button" class="btn btn-sm btn-outline-danger btn-delete" data-bs-toggle="tooltip" title="Hapus Perangkat">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <nav class="d-flex justify-content-center mt-4">
+                <ul class="pagination shadow-sm">
+                  <li class="page-item disabled"><span class="page-link">Sebelumnya</span></li>
+                  <li class="page-item active"><span class="page-link">1</span></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Selanjutnya</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // 1. Initialize Tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // 2. Delete Confirmation Simulation
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+        deleteButtons.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            if (confirm("Apakah Anda yakin ingin menghapus user ini?")) {
+              const row = this.closest("tr");
+              row.style.transition = "all 0.5s";
+              row.style.opacity = "0";
+              setTimeout(() => {
+                row.remove();
+                // Update alert
+                const alertBox = document.querySelector(".alert");
+                alertBox.className = "alert alert-danger alert-dismissible fade show";
+                alertBox.innerHTML = '<i class="bi bi-trash me-2"></i> Data perangkat telah dihapus! <button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
+              }, 500);
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

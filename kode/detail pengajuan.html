@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Pengajuan Surat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      /* Timeline Custom CSS */
+      .timeline {
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #e9ecef;
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .timeline-marker {
+        position: absolute;
+        left: -22px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+      }
+
+      .timeline-content {
+        background: #f8f9fa;
+        padding: 10px 15px;
+        border-radius: 5px;
+      }
+
+      .timeline-title {
+        font-size: 14px;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .timeline-text {
+        font-size: 12px;
+        color: #6c757d;
+        margin: 0;
+      }
+
+      /* Additional Styling for Template Preview */
+      .preview-label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body class="bg-light py-4">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-8 mb-3">
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center bg-white py-3">
+              <h4 class="mb-0">Detail Pengajuan Surat</h4>
+              <div>
+                <a href="#" class="btn btn-secondary"> <i class="bi bi-arrow-left"></i> Kembali </a>
+                <a href="#" class="btn btn-warning"> <i class="bi bi-pencil"></i> Edit Status </a>
+                <a href="#" class="btn btn-success" target="_blank"> <i class="bi bi-printer"></i> Cetak Surat </a>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Jenis Surat:</div>
+                <div class="col-md-8 text-muted">Surat Keterangan Domisili</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Nama Pemohon:</div>
+                <div class="col-md-8 text-muted">John Doe</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">NIK:</div>
+                <div class="col-md-8 text-muted">3201234567890001</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Status:</div>
+                <div class="col-md-8">
+                  <span class="badge bg-primary">Diproses</span>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Tanggal Pengajuan:</div>
+                <div class="col-md-8 text-muted">21/02/2026 09:00</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Nomor Surat:</div>
+                <div class="col-md-8 text-muted">123/SKD/II/2026</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Dibuat Oleh:</div>
+                <div class="col-md-8 text-muted">Sistem / User</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Diproses Oleh:</div>
+                <div class="col-md-8 text-muted">Admin Kelurahan</div>
+              </div>
+
+              <hr />
+
+              <div class="row mb-4">
+                <div class="col-md-12">
+                  <h5 class="mb-3">Data Pengajuan:</h5>
+                  <div class="card bg-light border-0">
+                    <div class="card-body">
+                      <div class="row mb-2">
+                        <div class="col-md-4 fw-bold">Alasan Pengajuan:</div>
+                        <div class="col-md-8">Melamar Pekerjaan</div>
+                      </div>
+                      <div class="row mb-2">
+                        <div class="col-md-4 fw-bold">Alamat Lengkap:</div>
+                        <div class="col-md-8">Jl. Merdeka No. 45, Jakarta</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-12">
+                  <h5 class="mb-3">Template Surat:</h5>
+                  <div class="card border-primary">
+                    <div class="card-body">
+                      <form id="templateForm">
+                        <div class="mb-3">
+                          <strong class="preview-label">Paragraf Pembuka:</strong>
+                          <div class="border p-2 bg-light">Yang bertanda tangan di bawah ini, menerangkan bahwa:</div>
+                        </div>
+
+                        <div class="mb-3">
+                          <strong class="preview-label">Keterangan Tambahan (Editable):</strong>
+                          <textarea class="form-control" name="catatan_surat" rows="3">Bahwa nama tersebut benar merupakan warga kami yang berdomisili di RT 01/RW 02.</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                          <strong class="preview-label">Detail Personalia:</strong>
+                          <div class="row">
+                            <div class="col-md-6 mb-2">
+                              <label class="form-label">Tempat Lahir</label>
+                              <input type="text" class="form-control" value="Jakarta" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                              <label class="form-label">Tanggal Lahir</label>
+                              <input type="text" class="form-control" value="01-01-1990" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-save"></i> Simpan Perubahan</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-white py-3">
+              <h5 class="mb-0">Aksi Cepat</h5>
+            </div>
+            <div class="card-body">
+              <div id="actionTertunda">
+                <button class="btn btn-info w-100 mb-3 text-white"><i class="bi bi-play-circle"></i> Mulai Proses</button>
+                <hr />
+                <div class="mb-2">
+                  <textarea class="form-control" rows="3" placeholder="Alasan penolakan..."></textarea>
+                </div>
+                <button class="btn btn-danger w-100"><i class="bi bi-x-circle"></i> Tolak Pengajuan</button>
+              </div>
+
+              <div id="actionDiproses" class="mt-4">
+                <div class="mb-3">
+                  <label class="form-label fw-bold">Nomor Surat</label>
+                  <input type="text" class="form-control" placeholder="Masukkan nomor surat resmi..." required />
+                </div>
+                <button class="btn btn-success w-100"><i class="bi bi-check-circle"></i> Selesaikan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header bg-white py-3">
+              <h6 class="mb-0">Log Aktivitas</h6>
+            </div>
+            <div class="card-body">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-marker bg-primary"></div>
+                  <div class="timeline-content">
+                    <h6 class="timeline-title">Pengajuan Dibuat</h6>
+                    <p class="timeline-text">21/02/2026 09:00</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-marker bg-warning"></div>
+                  <div class="timeline-content">
+                    <h6 class="timeline-title">Status Diubah: Diproses</h6>
+                    <p class="timeline-text">21/02/2026 10:30</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+      // Logika Form Submission dengan SweetAlert2
+      document.getElementById("templateForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Simulasi Loading
+        Swal.fire({
+          title: "Menyimpan...",
+          text: "Harap tunggu sebentar",
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          },
+        });
+
+        // Simulasi Fetch API (Ganti URL dengan API asli anda)
+        setTimeout(() => {
+          Swal.fire({
+            icon: "success",
+            title: "Tersimpan!",
+            text: "Data template berhasil diperbarui.",
+          });
+        }, 1500);
+      });
+
+      // Contoh fungsi aksi tombol (Hanya ilustrasi)
+      function updateStatus(status) {
+        console.log("Mengubah status ke: " + status);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Pengajuan Surat</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" />
+
+    <style>
+      body {
+        background-color: #f4f7fa;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(30, 60, 114, 0.3);
+        backdrop-filter: blur(10px);
+      }
+
+      .text-government-primary {
+        color: #1e3c72 !important;
+      }
+
+      .bg-government-light {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+        border-radius: 12px;
+      }
+
+      .btn-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .btn-government:hover {
+        background: linear-gradient(135deg, #163056 0%, #1e4176 100%);
+        color: white;
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 5px 15px rgba(30, 60, 114, 0.4);
+      }
+
+      .table-modern {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        background: white;
+      }
+
+      .table-modern thead th {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+        color: #4a5568;
+        border: none;
+        font-weight: 600;
+        padding: 18px 15px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .table-modern tbody td {
+        padding: 18px 15px;
+        border: none;
+        border-bottom: 1px solid #f7fafc;
+        vertical-align: middle;
+      }
+
+      .table-modern tbody tr {
+        transition: all 0.2s ease;
+      }
+
+      .table-modern tbody tr:hover {
+        background: linear-gradient(135deg, #f8faff 0%, #e8f2ff 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .stats-card {
+        border-radius: 15px;
+        border: none;
+        padding: 25px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+      }
+
+      .stats-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        pointer-events: none;
+      }
+
+      .stats-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .stats-card .card-body {
+        position: relative;
+        z-index: 1;
+      }
+
+      .stats-card h5 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .stats-card p {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .filter-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+        border-radius: 15px;
+        border: 1px solid rgba(30, 60, 114, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        padding: 12px 15px;
+        transition: all 0.2s ease;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #1e3c72;
+        box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        background: white;
+      }
+
+      .btn-filter {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 12px;
+        transition: all 0.2s ease;
+      }
+
+      .btn-filter:hover {
+        background: linear-gradient(135deg, #163056 0%, #1e4176 100%);
+        transform: scale(1.05);
+      }
+
+      .badge {
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.8rem;
+        text-transform: capitalize;
+      }
+
+      .page-header {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      .page-header .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      .container-fluid {
+        padding: 20px;
+      }
+
+      /* DataTables Custom Styling */
+      .dataTables_wrapper {
+        padding: 0;
+      }
+
+      .dataTables_length,
+      .dataTables_filter,
+      .dataTables_info,
+      .dataTables_paginate {
+        margin-bottom: 15px;
+      }
+
+      .dataTables_length select,
+      .dataTables_filter input {
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        padding: 8px 12px;
+        margin: 0 5px;
+      }
+
+      .dataTables_filter input {
+        background: rgba(255, 255, 255, 0.9);
+        width: 300px;
+      }
+
+      .dataTables_filter input:focus {
+        border-color: #1e3c72;
+        box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        outline: none;
+      }
+
+      .page-link {
+        border-radius: 6px;
+        margin: 0 2px;
+        border: 1px solid #e2e8f0;
+        color: #1e3c72;
+        padding: 8px 12px;
+      }
+
+      .page-link:hover {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border-color: #1e3c72;
+      }
+
+      .page-item.active .page-link {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+        border-color: #1e3c72 !important;
+        color: white !important;
+      }
+
+      .dataTables_info {
+        color: #6c757d;
+        font-size: 0.9rem;
+      }
+
+      .table-responsive {
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .dt-buttons {
+        margin-bottom: 15px;
+      }
+
+      .dt-button {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+        border: none !important;
+        color: white !important;
+        border-radius: 6px !important;
+        padding: 8px 16px !important;
+        margin: 0 2px !important;
+        font-size: 0.875rem !important;
+      }
+
+      .dt-button:hover {
+        background: linear-gradient(135deg, #163056 0%, #1e4176 100%) !important;
+      }
+
+      .icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="page-header fade-in-up">
+            <div class="content">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <h2 class="mb-2" style="font-weight: 700"><i class="bi bi-graph-up me-3"></i>Laporan Pengajuan Surat</h2>
+                  <p class="mb-0 opacity-75">Laporan dan analisa data pengajuan surat dari warga</p>
+                </div>
+                <div class="col-md-4 text-end d-none d-md-block">
+                  <i class="bi bi-file-earmark-bar-graph fs-1 opacity-50"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+              <div class="card stats-card text-white fade-in-up" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); box-shadow: 0 10px 30px rgba(30, 60, 114, 0.3)">
+                <div class="card-body text-center">
+                  <div class="icon-box mx-auto" style="background: rgba(255, 255, 255, 0.2)">
+                    <i class="bi bi-file-earmark-text"></i>
+                  </div>
+                  <h5>245</h5>
+                  <p>Total Data</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="card stats-card text-white fade-in-up" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3); animation-delay: 0.1s">
+                <div class="card-body text-center">
+                  <div class="icon-box mx-auto" style="background: rgba(255, 255, 255, 0.2)">
+                    <i class="bi bi-clock"></i>
+                  </div>
+                  <h5>12</h5>
+                  <p>Tertunda</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="card stats-card text-white fade-in-up" style="background: linear-gradient(135deg, #0dcaf0 0%, #0d6efd 100%); box-shadow: 0 10px 30px rgba(13, 202, 240, 0.3); animation-delay: 0.2s">
+                <div class="card-body text-center">
+                  <div class="icon-box mx-auto" style="background: rgba(255, 255, 255, 0.2)">
+                    <i class="bi bi-gear-fill"></i>
+                  </div>
+                  <h5>45</h5>
+                  <p>Diproses</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="card stats-card text-white fade-in-up" style="background: linear-gradient(135deg, #198754 0%, #20c997 100%); box-shadow: 0 10px 30px rgba(25, 135, 84, 0.3); animation-delay: 0.3s">
+                <div class="card-body text-center">
+                  <div class="icon-box mx-auto" style="background: rgba(255, 255, 255, 0.2)">
+                    <i class="bi bi-check-circle-fill"></i>
+                  </div>
+                  <h5>188</h5>
+                  <p>Selesai</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filter-card mb-4 fade-in-up">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-funnel text-government-primary me-2"></i>
+                <h6 class="mb-0 text-muted">Filter Laporan</h6>
+              </div>
+              <form>
+                <div class="row g-3 align-items-end">
+                  <div class="col-md-3">
+                    <label class="form-label text-muted small">Status</label>
+                    <select class="form-select">
+                      <option value="">📋 Semua Status</option>
+                      <option value="tertunda">⏳ Tertunda</option>
+                      <option value="diproses">⚙️ Diproses</option>
+                      <option value="selesai">✅ Selesai</option>
+                      <option value="ditolak">❌ Ditolak</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label text-muted small">Tanggal Mulai</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label text-muted small">Tanggal Selesai</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="col-md-3">
+                    <button type="button" class="btn btn-filter w-100"><i class="bi bi-search me-2"></i>Filter</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card filter-card fade-in-up">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-table text-government-primary me-2"></i>
+                <h6 class="mb-0 text-muted">Data Laporan</h6>
+              </div>
+              <div class="table-responsive">
+                <table id="laporanTable" class="table table-modern" style="width: 100%">
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Nama Pemohon</th>
+                      <th>Telepon Pemohon</th>
+                      <th>Jenis Surat</th>
+                      <th>Status</th>
+                      <th>Tanggal Pengajuan</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px">
+                            <i class="bi bi-person text-primary"></i>
+                          </div>
+                          <span class="fw-semibold">Budi Santoso</span>
+                        </div>
+                      </td>
+                      <td><span class="fw-semibold text-government-primary">08123456789</span></td>
+                      <td><span class="fw-semibold text-government-primary">Surat Domisili</span></td>
+                      <td>
+                        <span class="badge bg-success px-3 py-2"><i class="bi bi-check-circle me-1"></i> Selesai</span>
+                      </td>
+                      <td data-order="2023-10-25">
+                        <div class="d-flex flex-column">
+                          <span class="fw-semibold">25/10/2023</span>
+                          <small class="text-muted">09:30</small>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="d-flex gap-2">
+                          <button class="btn btn-sm btn-government"><i class="bi bi-eye"></i> Lihat</button>
+                          <button class="btn btn-sm btn-warning" onclick="sendReminder(1)"><i class="bi bi-telephone"></i> Pengingat</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px">
+                            <i class="bi bi-person text-primary"></i>
+                          </div>
+                          <span class="fw-semibold">Siti Aminah</span>
+                        </div>
+                      </td>
+                      <td><span class="fw-semibold text-government-primary">08987654321</span></td>
+                      <td><span class="fw-semibold text-government-primary">SKCK</span></td>
+                      <td>
+                        <span class="badge bg-warning px-3 py-2"><i class="bi bi-clock me-1"></i> Tertunda</span>
+                      </td>
+                      <td data-order="2023-10-26">
+                        <div class="d-flex flex-column">
+                          <span class="fw-semibold">26/10/2023</span>
+                          <small class="text-muted">14:20</small>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="d-flex gap-2">
+                          <button class="btn btn-sm btn-government"><i class="bi bi-eye"></i> Lihat</button>
+                          <button class="btn btn-sm btn-warning" onclick="sendReminder(2)"><i class="bi bi-telephone"></i> Pengingat</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+      $(document).ready(function () {
+        $("#laporanTable").DataTable({
+          responsive: true,
+          pageLength: 10,
+          lengthMenu: [
+            [10, 25, 50, -1],
+            [10, 25, 50, "Semua"],
+          ],
+          language: {
+            search: "Cari:",
+            lengthMenu: "Tampilkan _MENU_ data",
+            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            paginate: {
+              first: "Pertama",
+              last: "Terakhir",
+              next: "Selanjutnya",
+              previous: "Sebelumnya",
+            },
+          },
+          dom: '<"row"<"col-md-6"l><"col-md-6"f>>rt<"row"<"col-md-6"i><"col-md-6"p>>B',
+          buttons: [
+            {
+              extend: "excel",
+              text: '<i class="bi bi-file-earmark-excel me-1"></i> Excel',
+              className: "dt-button",
+            },
+            {
+              extend: "pdf",
+              text: '<i class="bi bi-file-earmark-pdf me-1"></i> PDF',
+              className: "dt-button",
+            },
+            {
+              extend: "print",
+              text: '<i class="bi bi-printer me-1"></i> Print',
+              className: "dt-button",
+            },
+          ],
+        });
+      });
+
+      function sendReminder(id) {
+        Swal.fire({
+          title: "Kirim Pengingat",
+          text: "Anda akan mengirim pengingat pengambilan surat via WhatsApp kepada pemohon. Lanjutkan?",
+          icon: "question",
+          showCancelButton: true,
+          confirmButtonColor: "#1e3c72",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Ya, Kirim",
+          cancelButtonText: "Batal",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire("Berhasil!", "Pengingat berhasil dikirim.", "success");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

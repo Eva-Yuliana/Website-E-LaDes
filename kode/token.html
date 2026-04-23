@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Token Pengajuan Surat - E-Lades</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+      /* CSS Tambahan untuk mempercantik tampilan sesuai kode asli */
+      body {
+        background-color: #f8f9fa;
+        padding-top: 50px;
+      }
+      .card {
+        border: none;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        border-radius: 15px;
+      }
+      .card-header {
+        background-color: #ffffff;
+        border-bottom: 1px solid #edf2f7;
+        font-weight: bold;
+        text-align: center;
+        padding: 1.5rem;
+        border-top-left-radius: 15px !important;
+        border-top-right-radius: 15px !important;
+      }
+      .alert-info {
+        border-radius: 12px;
+        border: none;
+        background-color: #e3f2fd;
+      }
+      .alert-warning {
+        border: 2px dashed #ffc107;
+        background-color: #fff9db;
+        color: #856404;
+        font-family: "Courier New", Courier, monospace;
+        word-break: break-all;
+      }
+      .btn-primary {
+        border-radius: 10px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+      }
+      .disabled-status {
+        cursor: not-allowed;
+        text-transform: capitalize;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header">Token Pengajuan Surat</div>
+
+            <div class="card-body p-4">
+              <div class="alert alert-info">
+                <h5 class="fw-bold">Pengajuan surat Anda berhasil dikirim!</h5>
+                <p>Simpan token berikut untuk mengedit pengajuan selama status masih tertunda:</p>
+
+                <div class="alert alert-warning shadow-sm">
+                  <strong>Token: <span id="displayToken">TOKEN-778899XYZ</span></strong>
+                  <br /><br />
+
+                  <strong>Status:</strong>
+                  <span class="btn btn-warning disabled disabled-status" id="displayStatus">tertunda</span>
+                </div>
+
+                <p>Anda dapat mengedit pengajuan dengan mengakses link berikut:</p>
+
+                <a href="#" id="editLink" class="btn btn-primary"> <i class="bi bi-pencil-square"></i> Edit Pengajuan </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <small class="text-muted">© 2026 E-Lades Sistem Informasi Desa</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Data Simulasi (Dalam Laravel ini diisi oleh {{ $pengajuan }})
+        const pengajuan = {
+          id: "101",
+          token_edit: "TOKEN-778899XYZ",
+          nama_pemohon: "Budi Santoso",
+          status: "tertunda", // Coba ganti ke 'diproses', 'selesai', atau 'ditolak'
+          jenis_surat_nama: "Surat Keterangan Domisili",
+          created_at: new Date().toLocaleString("id-ID"),
+        };
+
+        // Menampilkan data ke HTML
+        document.getElementById("displayToken").innerText = pengajuan.token_edit;
+        document.getElementById("displayStatus").innerText = pengajuan.status;
+
+        // Logic warna status (Simulasi @php switch)
+        const statusElement = document.getElementById("displayStatus");
+        statusElement.className = "btn disabled disabled-status"; // Reset
+
+        let warna = "";
+        switch (pengajuan.status) {
+          case "tertunda":
+            warna = "warning";
+            break;
+          case "diproses":
+            warna = "primary";
+            break;
+          case "selesai":
+            warna = "success";
+            break;
+          case "ditolak":
+            warna = "danger";
+            break;
+          default:
+            warna = "dark";
+        }
+        statusElement.classList.add("btn-" + warna);
+
+        // Logic Simpan ke Local Storage dan Cookies (Sesuai kode asli)
+        const token = pengajuan.token_edit;
+        const pengajuanData = {
+          id: pengajuan.id,
+          jenis_surat: pengajuan.jenis_surat_nama,
+          nama_pemohon: pengajuan.nama_pemohon,
+          status: pengajuan.status,
+          created_at: pengajuan.created_at,
+        };
+
+        // 1. Simpan ke local storage
+        let pengajuanHistory = JSON.parse(localStorage.getItem("pengajuanHistory") || "{}");
+        pengajuanHistory[token] = pengajuanData;
+        localStorage.setItem("pengajuanHistory", JSON.stringify(pengajuanHistory));
+
+        // 2. Simpan ke cookies (Masa berlaku 30 hari)
+        const expires = new Date();
+        expires.setDate(expires.getDate() + 30);
+        document.cookie = `pengajuan_token=${token}; expires=${expires.toUTCString()}; path=/`;
+
+        console.log("Sistem: Token berhasil disimpan di LocalStorage dan Cookie.");
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

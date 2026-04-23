@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengaturan Halaman Utama</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <style>
+      body {
+        background-color: #f8f9fc;
+        padding: 2rem;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .card {
+        border: none;
+        border-radius: 0.75rem;
+      }
+
+      .card-header {
+        border-top-left-radius: 0.75rem !important;
+        border-top-right-radius: 0.75rem !important;
+      }
+
+      .bg-gradient-warning {
+        background: linear-gradient(180deg, #f6c23e 10%, #f4b619 100%);
+      }
+
+      .nav-tabs .nav-link {
+        color: #4e73df;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 0.75rem 1.25rem;
+      }
+
+      .nav-tabs .nav-link.active {
+        color: #f6c23e;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid #f6c23e;
+        font-weight: bold;
+      }
+
+      .nav-tabs .nav-link:hover {
+        border-bottom: 2px solid #f6c23e;
+        isolation: isolate;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #5a5c69;
+      }
+
+      .tab-content {
+        padding-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card shadow mb-4">
+        <div class="card-header bg-gradient-warning text-white py-3">
+          <h5 class="mb-0"><i class="bi bi-house-door me-2"></i>Pengaturan Halaman Utama</h5>
+        </div>
+
+        <div class="card-body">
+          <div class="alert alert-info">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Pengaturan ini akan memengaruhi tampilan halaman utama (landing page) yang dilihat oleh pengunjung website.
+          </div>
+
+          <ul class="nav nav-tabs mb-4" id="landingTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats" type="button" role="tab"><i class="bi bi-graph-up me-2"></i>Statistik</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="vision-mission-tab" data-bs-toggle="tab" data-bs-target="#vision-mission" type="button" role="tab"><i class="bi bi-eye me-2"></i>Visi & Misi</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="news-tab" data-bs-toggle="tab" data-bs-target="#news" type="button" role="tab"><i class="bi bi-newspaper me-2"></i>Berita</button>
+            </li>
+          </ul>
+
+          <form action="#" method="POST">
+            <div class="tab-content" id="landingTabContent">
+              <div class="tab-pane fade show active" id="stats" role="tabpanel" aria-labelledby="stats-tab">
+                <h6 class="border-bottom pb-2 mb-3 text-secondary">Statistik</h6>
+
+                <div class="mb-3">
+                  <label for="landing.show_stats" class="form-label">Tampilkan Statistik</label>
+                  <select class="form-select" id="landing.show_stats" name="settings[landing.show_stats]">
+                    <option value="true" selected>Ya</option>
+                    <option value="false">Tidak</option>
+                  </select>
+                  <div class="form-text">Aktifkan untuk menampilkan bagian statistik pada halaman utama</div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="vision-mission" role="tabpanel" aria-labelledby="vision-mission-tab">
+                <h6 class="border-bottom pb-2 mb-3 text-secondary">Visi & Misi</h6>
+
+                <div class="mb-3">
+                  <label for="landing.vision_title" class="form-label">Judul Visi</label>
+                  <input type="text" class="form-control" id="landing.vision_title" name="settings[landing.vision_title]" value="Visi Kami" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="landing.vision_content" class="form-label">Konten Visi</label>
+                  <textarea class="form-control" id="landing.vision_content" name="settings[landing.vision_content]" rows="3">Menjadi platform edukasi terdepan di Indonesia.</textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label for="landing.mission_title" class="form-label">Judul Misi</label>
+                  <input type="text" class="form-control" id="landing.mission_title" name="settings[landing.mission_title]" value="Misi Kami" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="landing.mission_content" class="form-label">Konten Misi</label>
+                  <textarea class="form-control" id="landing.mission_content" name="settings[landing.mission_content]" rows="6" placeholder="Masukkan poin misi (satu baris per poin)">
+Memberikan akses pendidikan berkualitas.
+Mendorong inovasi teknologi.
+Membangun komunitas pembelajar.</textarea
+                  >
+                  <div class="form-text">Setiap baris akan menjadi satu poin misi</div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="news" role="tabpanel" aria-labelledby="news-tab">
+                <h6 class="border-bottom pb-2 mb-3 text-secondary">Berita & Pengumuman</h6>
+
+                <div class="mb-3">
+                  <label for="landing.show_news" class="form-label">Tampilkan Berita</label>
+                  <select class="form-select" id="landing.show_news" name="settings[landing.show_news]">
+                    <option value="true" selected>Ya</option>
+                    <option value="false">Tidak</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="landing.show_pengumuman" class="form-label">Tampilkan Pengumuman</label>
+                  <select class="form-select" id="landing.show_pengumuman" name="settings[landing.show_pengumuman]">
+                    <option value="true" selected>Ya</option>
+                    <option value="false">Tidak</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top">
+              <button type="submit" class="btn btn-warning text-white"><i class="bi bi-save me-1"></i> Simpan Perubahan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Script untuk memastikan tab berfungsi dengan benar saat diklik
+      document.addEventListener("DOMContentLoaded", function () {
+        var triggerTabList = [].slice.call(document.querySelectorAll("#landingTab button"));
+        triggerTabList.forEach(function (triggerEl) {
+          var tabTrigger = new bootstrap.Tab(triggerEl);
+          triggerEl.addEventListener("click", function (event) {
+            event.preventDefault();
+            tabTrigger.show();
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template Surat - Administrasi Desa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" />
+
+    <style>
+      /* --- GOVERNMENT THEME CUSTOM STYLES --- */
+      body {
+        background-color: #f8f9fc;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(30, 60, 114, 0.2);
+      }
+
+      .card-government h1 {
+        color: white !important;
+        font-weight: 700;
+      }
+
+      .card-government p {
+        color: rgba(255, 255, 255, 0.8) !important;
+      }
+
+      .bg-gradient-primary {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      }
+
+      .card {
+        border: none;
+        border-radius: 10px;
+      }
+
+      .card-header {
+        border-top-left-radius: 10px !important;
+        border-top-right-radius: 10px !important;
+        padding: 1rem 1.25rem;
+      }
+
+      /* Table Styling */
+      .table-government thead th {
+        background-color: #f8f9fc;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+        color: #4e73df;
+        border-bottom: 2px solid #e3e6f0;
+      }
+
+      .table-government tbody tr {
+        transition: all 0.2s;
+      }
+
+      .table-government tbody tr:hover {
+        background-color: rgba(78, 115, 223, 0.05);
+      }
+
+      .badge {
+        font-weight: 600;
+        padding: 0.5em 0.8em;
+      }
+
+      code {
+        color: #e83e8c;
+        word-wrap: break-word;
+      }
+
+      /* Button Styling */
+      .btn-icon-split {
+        padding: 0;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: stretch;
+        justify-content: center;
+      }
+
+      .btn-icon-split .icon {
+        background: rgba(0, 0, 0, 0.15);
+        padding: 0.375rem 0.75rem;
+      }
+
+      .btn-icon-split .text {
+        padding: 0.375rem 0.75rem;
+      }
+
+      /* DataTables Customization */
+      .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: #4e73df !important;
+        color: white !important;
+        border: 1px solid #4e73df !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid px-4 py-3">
+      <div class="card card-government mb-4 p-3">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div>
+            <h1 class="h3 mb-0">Pembuatan Surat</h1>
+            <p class="mb-0">Kelola berbagai jenis surat dan template yang tersedia</p>
+          </div>
+          <a href="#" class="btn btn-primary btn-icon-split shadow-sm">
+            <span class="icon text-white-50">
+              <i class="bi bi-plus-circle"></i>
+            </span>
+            <span class="text">Tambah Jenis Surat</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="card shadow mb-4">
+            <div class="card-header bg-gradient-primary d-flex justify-content-between align-items-center text-white">
+              <h5 class="mb-0"><i class="bi bi-list-check me-2"></i> Daftar Jenis Surat</h5>
+            </div>
+
+            <div class="card-body">
+              <div class="alert alert-success alert-dismissible fade show shadow-sm">
+                <i class="bi bi-check-circle me-2"></i>
+                Data jenis surat berhasil dimuat ke dalam sistem.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-hover table-government w-100" id="jenisSuratTable">
+                  <thead>
+                    <tr>
+                      <th>Kode</th>
+                      <th>Nama Surat</th>
+                      <th>Deskripsi</th>
+                      <th>Format Nomor</th>
+                      <th>Jumlah Pengajuan</th>
+                      <th class="text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="badge bg-primary">SKU</span></td>
+                      <td><strong>Surat Keterangan Usaha</strong></td>
+                      <td>Surat pernyataan resmi untuk penduduk yang memiliki usaha produktif...</td>
+                      <td><code class="bg-light rounded p-1">510/{no}/{tgl}/SKU</code></td>
+                      <td>
+                        <span class="badge bg-info rounded-pill">42</span>
+                      </td>
+                      <td class="text-center">
+                        <div class="btn-group">
+                          <a href="#" class="btn btn-sm btn-warning" data-bs-toggle="tooltip" title="Edit Jenis Surat">
+                            <i class="bi bi-pencil-square"></i>
+                          </a>
+                          <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" title="Hapus Jenis Surat" onclick="return confirm('Apakah Anda yakin?');">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-primary">SKTM</span></td>
+                      <td><strong>Surat Keterangan Tidak Mampu</strong></td>
+                      <td>Digunakan untuk permohonan bantuan atau keringanan biaya...</td>
+                      <td><code class="bg-light rounded p-1">400/{no}/KEC/{year}</code></td>
+                      <td>
+                        <span class="badge bg-info rounded-pill">15</span>
+                      </td>
+                      <td class="text-center">
+                        <div class="btn-group">
+                          <a href="#" class="btn btn-sm btn-warning" data-bs-toggle="tooltip" title="Edit Jenis Surat">
+                            <i class="bi bi-pencil-square"></i>
+                          </a>
+                          <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" title="Hapus Jenis Surat">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Inisialisasi DataTables
+        $("#jenisSuratTable").DataTable({
+          language: {
+            // Terjemahan Bahasa Indonesia Manual (Pengganti URL)
+            search: "Cari:",
+            lengthMenu: "Tampilkan _MENU_ entri",
+            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ entri",
+            infoEmpty: "Menampilkan 0 sampai 0 dari 0 entri",
+            zeroRecords: "Tidak ditemukan data yang sesuai",
+            paginate: {
+              first: "Pertama",
+              last: "Terakhir",
+              next: "Berikutnya",
+              previous: "Sebelumnya",
+            },
+          },
+          responsive: true,
+          ordering: true,
+          paging: true,
+          info: true,
+          columnDefs: [
+            {
+              orderable: false,
+              targets: 5, // Kolom aksi tidak bisa di-sort
+            },
+          ],
+        });
+
+        // Inisialisasi Tooltips Bootstrap
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+      });
+    </script>
+  </body>
+</html>

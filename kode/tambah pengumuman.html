@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Pengumuman - Pemerintah Desa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+      /* CSS DARI PUSH STYLES ASLI */
+      body {
+        background-color: #f4f7f6;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .card-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        box-shadow: 0 8px 25px rgba(30, 60, 114, 0.3);
+      }
+
+      .text-government-primary {
+        color: #1e3c72 !important;
+      }
+
+      .bg-government-light {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+      }
+
+      .btn-government {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .btn-government:hover {
+        background: linear-gradient(135deg, #163056 0%, #1e4176 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(30, 60, 114, 0.4);
+      }
+
+      .form-control:focus {
+        border-color: #2a5298;
+        box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.25);
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #1e3c72;
+      }
+
+      /* Custom spacing for button gap */
+      .gap-2 {
+        gap: 0.5rem !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid px-4 py-3">
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card card-government">
+            <div class="card-body py-4">
+              <h2 class="fw-bold mb-2">
+                <i class="fas fa-plus-circle me-2"></i>
+                Tambah Pengumuman
+              </h2>
+              <p class="mb-0 opacity-75">Buat pengumuman baru untuk masyarakat desa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-government-light border-0 py-3">
+              <h5 class="fw-bold text-government-primary mb-0"><i class="fas fa-edit me-2"></i> Form Pengumuman</h5>
+            </div>
+            <div class="card-body p-4">
+              <div class="alert alert-danger d-none" id="errorAlert">
+                <ul class="mb-0">
+                  <li>Contoh: Judul pengumuman wajib diisi.</li>
+                </ul>
+              </div>
+
+              <form id="pengumumanForm" action="#" method="POST">
+                <div class="mb-4">
+                  <label for="judul" class="form-label">Judul Pengumuman</label>
+                  <input type="text" name="judul" id="judul" class="form-control" placeholder="Masukkan judul pengumuman..." required />
+                </div>
+
+                <div class="mb-4">
+                  <label for="isi" class="form-label">Isi Pengumuman</label>
+                  <textarea name="isi" id="isi" class="form-control" rows="6" placeholder="Tuliskan detail pengumuman di sini..." required></textarea>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label for="tanggal_mulai" class="form-label">Tanggal Mulai</label>
+                    <input type="date" name="tanggal_mulai" id="tanggal_mulai" class="form-control" required />
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <label for="tanggal_selesai" class="form-label">Tanggal Selesai</label>
+                    <input type="date" name="tanggal_selesai" id="tanggal_selesai" class="form-control" required />
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                  <a href="#" class="btn btn-secondary px-4">Batal</a>
+                  <button type="submit" class="btn btn-primary btn-government px-4">Simpan</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Logika sederhana untuk simulasi submit
+      document.getElementById("pengumumanForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const startDate = document.getElementById("tanggal_mulai").value;
+        const endDate = document.getElementById("tanggal_selesai").value;
+
+        if (new Date(startDate) > new Date(endDate)) {
+          const errorAlert = document.getElementById("errorAlert");
+          errorAlert.classList.remove("d-none");
+          errorAlert.innerHTML = '<ul class="mb-0"><li>Tanggal selesai tidak boleh sebelum tanggal mulai.</li></ul>';
+          window.scrollTo(0, 0);
+        } else {
+          alert("Data berhasil disimpan! (Simulasi Tampilan)");
+        }
+      });
+
+      // Set default date ke hari ini (opsional untuk mempermudah testing tampilan)
+      window.onload = function () {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("tanggal_mulai").setAttribute("min", today);
+      };
+    </script>
+  </body>
+</html>

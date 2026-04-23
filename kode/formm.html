@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir Pengajuan Surat</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+    <style>
+      :root {
+        --gov-primary: #1a5f7a;
+        --gov-secondary: #3498db;
+        --gov-bg: #f4f7f9;
+        --text-muted: #6c757d;
+      }
+
+      body {
+        background-color: var(--gov-bg);
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #333;
+      }
+
+      .text-government-primary {
+        color: var(--gov-primary);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Form Section Styling */
+      .form-section {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      /* Form Labels & Inputs */
+      .form-label {
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+      }
+
+      .required-asterisk {
+        color: #e74c3c;
+        margin-left: 4px;
+      }
+
+      .form-control,
+      .form-select {
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--gov-secondary);
+        box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+      }
+
+      /* Helper Text */
+      .field-description {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+      }
+
+      /* Special Field Group (Tempat/Tanggal Lahir) */
+      .special-field-group {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px dashed #dee2e6;
+      }
+
+      /* Alerts */
+      .alert {
+        border-radius: 12px;
+        border: none;
+      }
+
+      .alert-danger {
+        background-color: #fdf2f2;
+        color: #9b1c1c;
+      }
+      .alert-success {
+        background-color: #f3faf7;
+        color: #03543f;
+      }
+      .alert-info {
+        background-color: #eef2ff;
+        color: #3730a3;
+      }
+
+      /* Buttons */
+      .btn-government {
+        background-color: var(--gov-primary);
+        color: white;
+        padding: 12px 40px;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-government:hover {
+        background-color: #134559;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(26, 95, 122, 0.3);
+      }
+
+      /* Dynamic Section Animations */
+      #dynamic-fields-container {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="p-3 p-md-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div id="error-alert" class="alert alert-danger mb-4 shadow-sm">
+            <div class="d-flex align-items-start">
+              <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+              <div>
+                <h6 class="alert-heading mb-2">Terdapat kesalahan pada form:</h6>
+                <ul class="mb-0">
+                  <li>NIK harus berjumlah 16 digit.</li>
+                  <li>Nomor telepon tidak valid.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <form id="pengajuanForm" class="needs-validation" novalidate>
+            <div class="form-section">
+              <h5 class="text-government-primary mb-3 text-center">Informasi Persyaratan</h5>
+              <div class="alert alert-info border-0">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                Pilih jenis surat terlebih dahulu untuk melihat persyaratan dokumen.
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h5 class="text-government-primary mb-4 text-center">Informasi Pemohon</h5>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="jenis_surat_id" class="form-label">
+                    <i class="bi bi-file-text me-2"></i>Jenis Surat
+                    <span class="required-asterisk">*</span>
+                  </label>
+                  <select id="jenis_surat_id" class="form-select" name="jenis_surat_id" required>
+                    <option value="">Pilih Jenis Surat</option>
+                    <option value="1">Surat Keterangan Domisili</option>
+                    <option value="2">Surat Keterangan Usaha (SKU)</option>
+                    <option value="3">Surat Pengantar Nikah</option>
+                  </select>
+                  <div class="field-description"><i class="bi bi-info-circle me-1"></i> Pilih jenis surat yang ingin Anda ajukan</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="nik" class="form-label">
+                    <i class="bi bi-card-text me-2"></i>NIK
+                    <span class="required-asterisk">*</span>
+                  </label>
+                  <input id="nik" type="text" class="form-control" name="nik" placeholder="Masukkan 16 digit NIK" maxlength="16" required />
+                  <div class="field-description"><i class="bi bi-shield-check me-1"></i> NIK harus sesuai dengan KTP</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="nama_pemohon" class="form-label">
+                    <i class="bi bi-person me-2"></i>Nama Lengkap
+                    <span class="required-asterisk">*</span>
+                  </label>
+                  <input id="nama_pemohon" type="text" class="form-control" name="nama_pemohon" placeholder="Masukkan nama lengkap sesuai KTP" required />
+                  <div class="field-description"><i class="bi bi-check-circle me-1"></i> Nama harus sesuai dengan identitas resmi</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="nomor_telp" class="form-label">
+                    <i class="bi bi-telephone me-2"></i>Nomor Telepon
+                    <span class="required-asterisk">*</span>
+                  </label>
+                  <input id="nomor_telp" type="tel" class="form-control" name="nomor_telp" placeholder="Contoh: 081234567890" required />
+                  <div class="field-description"><i class="bi bi-chat-dots me-1"></i> Digunakan untuk notifikasi status pengajuan</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="dynamic-fields-container" style="display: none">
+              <div class="form-section">
+                <h5 class="text-government-primary mb-4 text-center">Formulir Pengajuan Surat</h5>
+
+                <div id="dynamic-fields">
+                  <div class="mb-4">
+                    <label class="form-label">
+                      <i class="bi bi-geo-alt me-2"></i>Tempat & Tanggal Lahir
+                      <span class="required-asterisk">*</span>
+                    </label>
+                    <div class="special-field-group">
+                      <div class="row">
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label text-muted small">Tempat Lahir</label>
+                          <input type="text" class="form-control" name="tempat_lahir" placeholder="Contoh: Jakarta" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label text-muted small">Tanggal Lahir</label>
+                          <input type="date" class="form-control" name="tanggal_lahir" required />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label">
+                      <i class="bi bi-list-ul me-2"></i>Agama
+                      <span class="required-asterisk">*</span>
+                    </label>
+                    <select class="form-select select-lainnya" name="agama" required>
+                      <option value="">Pilih...</option>
+                      <option value="Islam">Islam</option>
+                      <option value="Kristen">Kristen</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <div class="lainnya-input mt-2" style="display: none">
+                      <input type="text" class="form-control" name="agama_lainnya" placeholder="Sebutkan agama lainnya..." />
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label">
+                      <i class="bi bi-chat-left-text me-2"></i>Keperluan Surat
+                      <span class="required-asterisk">*</span>
+                    </label>
+                    <textarea class="form-control" rows="4" placeholder="Jelaskan alasan pengajuan surat ini..." required></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h5 class="text-government-primary mb-4 text-center">Unggah Dokumen Pendukung</h5>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="mb-3">
+                    <label class="form-label">Upload KTP (Format: JPG/PNG/PDF)</label>
+                    <input type="file" class="form-control" name="file_ktp" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button type="submit" class="btn btn-government btn-lg"><i class="bi bi-send me-2"></i>Ajukan Surat</button>
+              <div class="field-description mt-3 justify-content-center">
+                <i class="bi bi-info-circle me-1"></i>
+                Pastikan semua data sudah benar sebelum mengirim
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const jenisSuratSelect = document.getElementById("jenis_surat_id");
+        const dynamicContainer = document.getElementById("dynamic-fields-container");
+
+        // Simulasi munculnya form dinamis saat jenis surat dipilih
+        jenisSuratSelect.addEventListener("change", function () {
+          if (this.value !== "") {
+            dynamicContainer.style.display = "block";
+            // Di Laravel, ini biasanya memicu request AJAX untuk ambil template
+          } else {
+            dynamicContainer.style.display = "none";
+          }
+        });
+
+        // Logika "Lainnya" pada Select
+        document.querySelectorAll(".select-lainnya").forEach((select) => {
+          select.addEventListener("change", function () {
+            const lainnyaDiv = this.nextElementSibling;
+            if (this.value === "Lainnya") {
+              lainnyaDiv.style.display = "block";
+              lainnyaDiv.querySelector("input").setAttribute("required", "required");
+            } else {
+              lainnyaDiv.style.display = "none";
+              lainnyaDiv.querySelector("input").removeAttribute("required");
+            }
+          });
+        });
+
+        // Form Validation Bootstrap
+        const form = document.getElementById("pengajuanForm");
+        form.addEventListener(
+          "submit",
+          function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            form.classList.add("was-validated");
+          },
+          false,
+        );
+      });
+    </script>
+  </body>
+</html>
